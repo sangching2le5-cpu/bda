@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OFFICE ENGLISH – Master Your Office Vocabulary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --duo-green: #58CC02;
+            --duo-green-dark: #46A302;
+            --duo-blue: #1CB0F6;
+            --duo-blue-dark: #1899D6;
+            --duo-yellow: #FFC800;
+            --duo-yellow-dark: #E5B400;
+            --duo-red: #FF4B4B;
+            --duo-red-dark: #EA2B2B;
+            --duo-purple: #CE82FF;
+            --duo-purple-dark: #A568CC;
+            --duo-gray: #E5E5E5;
+            --duo-text: #4B4B4B;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F7F7F7;
+            color: var(--duo-text);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Duolingo 3D Tactile Buttons */
+        .btn-duo {
+            border-radius: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: all 0.1s ease;
+            position: relative;
+            top: 0;
+            user-select: none;
+        }
+        .btn-duo:active:not(:disabled) {
+            top: 4px;
+            box-shadow: none !important;
+        }
+        .btn-duo:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-green {
+            background-color: var(--duo-green);
+            color: white;
+            box-shadow: 0 4px 0 var(--duo-green-dark);
+        }
+        .btn-green:hover:not(:disabled) { background-color: #61E002; }
+
+        .btn-blue {
+            background-color: var(--duo-blue);
+            color: white;
+            box-shadow: 0 4px 0 var(--duo-blue-dark);
+        }
+        .btn-blue:hover:not(:disabled) { background-color: #20BCFF; }
+
+        .btn-yellow {
+            background-color: var(--duo-yellow);
+            color: #4B4B4B;
+            box-shadow: 0 4px 0 var(--duo-yellow-dark);
+        }
+
+        .btn-red {
+            background-color: var(--duo-red);
+            color: white;
+            box-shadow: 0 4px 0 var(--duo-red-dark);
+        }
+
+        .btn-white {
+            background-color: #FFFFFF;
+            color: #4B4B4B;
+            border: 2px solid #E5E5E5;
+            box-shadow: 0 4px 0 #E5E5E5;
+        }
+        .btn-white:hover:not(:disabled) { background-color: #F9F9F9; }
+
+        /* 3D Flashcard Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            background: white;
+            border: 2px solid #E5E5E5;
+            box-shadow: 0 8px 0 #E5E5E5;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatOwl {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .owl-float {
+            animation: floatOwl 2.5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F1F1; }
+        ::-webkit-scrollbar-thumb { background: #CCCCCC; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #AAAAAA; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white border-b-2 border-gray-200 px-3 sm:px-6 py-2.5 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <div onclick="navigateTo('home')" class="flex items-center gap-2.5 cursor-pointer group">
+                <div class="w-10 h-10 rounded-xl bg-[#58CC02] flex items-center justify-center text-white text-xl shadow-[0_3px_0_#46A302] group-hover:scale-105 transition">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-lg sm:text-xl tracking-tight text-[#58CC02] leading-none">OFFICE ENGLISH</h1>
+                    <p class="text-[11px] font-bold text-gray-400 hidden sm:block">Master Your Office Vocabulary</p>
+                </div>
+            </div>
+
+            <!-- Gamification Stats Bar -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Streak -->
+                <div class="flex items-center gap-1.5 bg-orange-50 border border-orange-200 px-2.5 py-1.5 rounded-xl" title="Chuỗi ngày học liên tiếp">
+                    <i class="fa-solid fa-fire text-orange-500 text-base sm:text-lg"></i>
+                    <span id="nav-streak" class="font-extrabold text-orange-600 text-sm sm:text-base">0</span>
+                </div>
+
+                <!-- XP & Level -->
+                <div class="flex items-center gap-1.5 bg-yellow-50 border border-yellow-200 px-2.5 py-1.5 rounded-xl" title="Tổng điểm XP">
+                    <i class="fa-solid fa-bolt text-yellow-500 text-base sm:text-lg"></i>
+                    <span id="nav-xp" class="font-extrabold text-yellow-600 text-sm sm:text-base">0 XP</span>
+                    <span id="nav-level" class="hidden md:inline-block text-xs bg-yellow-400 text-yellow-950 font-black px-2 py-0.5 rounded-full ml-1">Lv.1</span>
+                </div>
+
+                <!-- Hearts -->
+                <div onclick="openHeartModal()" class="flex items-center gap-1.5 bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-xl cursor-pointer hover:bg-red-100 transition" title="Trái tim (Bấm để phục hồi)">
+                    <i class="fa-solid fa-heart text-[#FF4B4B] text-base sm:text-lg"></i>
+                    <span id="nav-hearts" class="font-extrabold text-[#FF4B4B] text-sm sm:text-base">5</span>
+                </div>
+
+                <!-- Audio Settings Toggle -->
+                <button onclick="toggleAudioPanel()" class="w-9 h-9 rounded-xl border-2 border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition" title="Cài đặt giọng đọc">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Audio Control Dropdown -->
+        <div id="audio-settings-panel" class="hidden max-w-5xl mx-auto mt-2 p-3 bg-blue-50 border-2 border-blue-200 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-headphones text-[#1CB0F6]"></i>
+                <span class="font-bold text-blue-900">Giọng đọc:</span>
+                <span id="voice-status" class="text-xs font-semibold bg-white px-2.5 py-1 rounded-lg border border-blue-200 text-blue-700">Đang kiểm tra UK English...</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-blue-900">Tốc độ:</span>
+                <button onclick="setSpeechRate(0.75)" id="rate-0.75" class="px-2.5 py-1 rounded-lg font-bold bg-white border border-blue-200 text-gray-700">0.75x</button>
+                <button onclick="setSpeechRate(1.0)" id="rate-1" class="px-2.5 py-1 rounded-lg font-bold bg-[#1CB0F6] text-white">1.0x</button>
+                <button onclick="setSpeechRate(1.2)" id="rate-1.2" class="px-2.5 py-1 rounded-lg font-bold bg-white border border-blue-200 text-gray-700">1.2x</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="app-container" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-24">
+        <!-- Views will be dynamically rendered here -->
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (Mobile/iPad Friendly) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 z-40 px-2 py-2">
+        <div class="max-w-xl mx-auto grid grid-cols-4 gap-1">
+            <button onclick="navigateTo('home')" id="tab-home" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl font-extrabold text-xs text-[#58CC02] bg-green-50">
+                <i class="fa-solid fa-map-location-dot text-lg mb-0.5"></i>
+                <span>Học tập</span>
+            </button>
+            <button onclick="navigateTo('practice-hub')" id="tab-practice" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl font-extrabold text-xs text-gray-500 hover:bg-gray-50">
+                <i class="fa-solid fa-gamepad text-lg mb-0.5"></i>
+                <span>Luyện tập</span>
+            </button>
+            <button onclick="navigateTo('vocabulary')" id="tab-vocab" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl font-extrabold text-xs text-gray-500 hover:bg-gray-50">
+                <i class="fa-solid fa-book-open text-lg mb-0.5"></i>
+                <span>Từ vựng</span>
+            </button>
+            <button onclick="navigateTo('stats')" id="tab-stats" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl font-extrabold text-xs text-gray-500 hover:bg-gray-50">
+                <i class="fa-solid fa-chart-simple text-lg mb-0.5"></i>
+                <span>Thống kê</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- CUSTOM MODAL OVERLAY (No browser alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+        <div id="modal-content" class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-gray-200 shadow-2xl animate-pop">
+            <!-- Modal dynamic content -->
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+    <script>
+    // =========================================================================
+    // 1. COMPLETE VOCABULARY DATABASE (UNITS 1–16)
+    // =========================================================================
+    const UNITS_META = [
+        { id: 1, title: "Office Supplies", viTitle: "Đồ dùng văn phòng", icon: "fa-paperclip", color: "#58CC02" },
+        { id: 2, title: "Office Furniture", viTitle: "Nội thất văn phòng", icon: "fa-chair", color: "#1CB0F6" },
+        { id: 3, title: "Office Documents", viTitle: "Tài liệu văn phòng", icon: "fa-file-invoice", color: "#CE82FF" },
+        { id: 4, title: "Greeting Visitors", viTitle: "Chào đón khách", icon: "fa-handshake", color: "#FF9600" },
+        { id: 5, title: "Qualities of a Good Employee", viTitle: "Phẩm chất nhân viên tốt", icon: "fa-award", color: "#FF4B4B" },
+        { id: 6, title: "Departments", viTitle: "Các phòng ban", icon: "fa-sitemap", color: "#58CC02" },
+        { id: 7, title: "Answering the Phone", viTitle: "Trả lời điện thoại", icon: "fa-phone-volume", color: "#1CB0F6" },
+        { id: 8, title: "Making Appointments", viTitle: "Đặt lịch hẹn", icon: "fa-calendar-check", color: "#CE82FF" },
+        { id: 9, title: "Business Letters", viTitle: "Thư thương mại", icon: "fa-envelope-open-text", color: "#FF9600" },
+        { id: 10, title: "Graphs and Charts", viTitle: "Biểu đồ", icon: "fa-chart-pie", color: "#FF4B4B" },
+        { id: 11, title: "Writing Invitations", viTitle: "Viết thư mời", icon: "fa-champagne-glasses", color: "#58CC02" },
+        { id: 12, title: "Business Communication", viTitle: "Giao tiếp kinh doanh", icon: "fa-comments", color: "#1CB0F6" },
+        { id: 13, title: "Meetings", viTitle: "Các cuộc họp", icon: "fa-users-rectangle", color: "#CE82FF" },
+        { id: 14, title: "Conference Equipment", viTitle: "Thiết bị hội nghị", icon: "fa-microphone-lines", color: "#FF9600" },
+        { id: 15, title: "Company Activities", viTitle: "Hoạt động công ty", icon: "fa-building", color: "#FF4B4B" },
+        { id: 16, title: "Administrative Assistant", viTitle: "Trợ lý hành chính", icon: "fa-user-tie", color: "#58CC02" }
+    ];
+
+    const RAW_VOCABULARY = [
+        // UNIT 1: Office Supplies
+        { unit: 1, word: "Office supplies", phonetic: "/ˈɒf.ɪs səˌplaɪz/", partOfSpeech: "Noun phrase", vietnamese: "Đồ dùng văn phòng", definition: "Consumable items and small equipment regularly used in an office.", example: "Please check the cabinet before ordering new office supplies.", exampleTranslation: "Vui lòng kiểm tra tủ trước khi đặt mua đồ dùng văn phòng mới." },
+        { unit: 1, word: "Supplies", phonetic: "/səˈplaɪz/", partOfSpeech: "Noun", vietnamese: "Vật dụng", definition: "Materials or provisions stored and dispensed when needed.", example: "We are running low on basic printing supplies.", exampleTranslation: "Chúng ta sắp hết các vật dụng in ấn cơ bản rồi." },
+        { unit: 1, word: "Pen", phonetic: "/pen/", partOfSpeech: "Noun", vietnamese: "Bút", definition: "An instrument for writing or drawing with ink.", example: "Could you lend me a blue pen to sign this form?", exampleTranslation: "Bạn có thể cho tôi mượn một cây bút xanh để ký mẫu đơn này không?" },
+        { unit: 1, word: "Tape", phonetic: "/teɪp/", partOfSpeech: "Noun", vietnamese: "Băng keo", definition: "A narrow strip of material with a sticky surface used for fastening things.", example: "Use transparent tape to seal the envelope securely.", exampleTranslation: "Hãy dùng băng keo trong suốt để dán kín phong bì." },
+        { unit: 1, word: "Folder", phonetic: "/ˈfəʊl.dər/", partOfSpeech: "Noun", vietnamese: "Bìa hồ sơ", definition: "A folded cover or holder for storing loose papers.", example: "Keep all client contracts inside the blue folder.", exampleTranslation: "Hãy giữ tất cả hợp đồng khách hàng bên trong bìa hồ sơ màu xanh." },
+        { unit: 1, word: "In charge of", phonetic: "/ɪn ˈtʃɑːdʒ əv/", partOfSpeech: "Phrase", vietnamese: "Phụ trách", definition: "Responsible for managing or looking after something or someone.", example: "Sarah is in charge of ordering stationery for the whole department.", exampleTranslation: "Sarah phụ trách việc đặt mua văn phòng phẩm cho cả phòng." },
+        { unit: 1, word: "Staple", phonetic: "/ˈsteɪ.pəl/", partOfSpeech: "Noun / Verb", vietnamese: "Ghim, đóng ghim", definition: "A small piece of thin wire used to fasten sheets of paper together.", example: "Please staple these three pages together before filing them.", exampleTranslation: "Vui lòng đóng ghim ba trang này lại với nhau trước khi lưu hồ sơ." },
+        { unit: 1, word: "Stapler", phonetic: "/ˈsteɪ.plər/", partOfSpeech: "Noun", vietnamese: "Máy dập ghim", definition: "A small handheld device used for fastening papers with staples.", example: "The stapler on my desk is out of staples.", exampleTranslation: "Máy dập ghim trên bàn tôi đã hết ghim rồi." },
+        { unit: 1, word: "Paperclip", phonetic: "/ˈpeɪ.pə.klɪp/", partOfSpeech: "Noun", vietnamese: "Kẹp giấy", definition: "A piece of bent wire or plastic used for holding sheets of paper together temporarily.", example: "Attach the receipt to the invoice with a paperclip.", exampleTranslation: "Hãy kẹp biên lai vào hóa đơn bằng một chiếc kẹp giấy." },
+        { unit: 1, word: "Correction fluid", phonetic: "/kəˈrek.ʃən ˌfluː.ɪd/", partOfSpeech: "Noun phrase", vietnamese: "Nước xóa", definition: "A white opaque liquid painted onto paper to cover mistakes in writing or typing.", example: "Do not use correction fluid on official legal documents.", exampleTranslation: "Không được dùng nước xóa trên các tài liệu pháp lý chính thức." },
+        { unit: 1, word: "Office supply store", phonetic: "/ˈɒf.ɪs səˌplaɪ stɔːr/", partOfSpeech: "Noun phrase", vietnamese: "Cửa hàng văn phòng phẩm", definition: "A retail shop that sells stationery, paper, and office equipment.", example: "I need to visit the office supply store to buy printer ink.", exampleTranslation: "Tôi cần ghé cửa hàng văn phòng phẩm để mua mực in." },
+        { unit: 1, word: "Order", phonetic: "/ˈɔː.dər/", partOfSpeech: "Verb / Noun", vietnamese: "Đặt hàng / đơn hàng", definition: "To request goods to be supplied, or a request for goods.", example: "We placed an order for ten boxes of A4 paper yesterday.", exampleTranslation: "Chúng tôi đã đặt một đơn hàng gồm mười thùng giấy A4 ngày hôm qua." },
+
+        // UNIT 2: Office Furniture
+        { unit: 2, word: "Office furniture", phonetic: "/ˈɒf.ɪs ˈfɜː.nɪ.tʃər/", partOfSpeech: "Noun phrase", vietnamese: "Nội thất văn phòng", definition: "Desks, chairs, cabinets, and other large movable items used in an office.", example: "The company spent $10,000 upgrading its office furniture.", exampleTranslation: "Công ty đã chi 10.000 đô la để nâng cấp nội thất văn phòng." },
+        { unit: 2, word: "Coat rack", phonetic: "/ˈkəʊt ˌræk/", partOfSpeech: "Noun phrase", vietnamese: "Giá treo áo", definition: "A stand or wall fixture with hooks for hanging coats and hats.", example: "Visitors can hang their jackets on the coat rack near the door.", exampleTranslation: "Khách đến thăm có thể treo áo khoác lên giá treo áo gần cửa." },
+        { unit: 2, word: "Filing cabinet", phonetic: "/ˈfaɪ.lɪŋ ˌkæb.ɪ.nət/", partOfSpeech: "Noun phrase", vietnamese: "Tủ hồ sơ", definition: "A piece of office furniture with deep drawers for storing files.", example: "Confidential employee records are locked in the metal filing cabinet.", exampleTranslation: "Hồ sơ nhân viên bảo mật được khóa trong tủ hồ sơ bằng kim loại." },
+        { unit: 2, word: "Office desk", phonetic: "/ˈɒf.ɪs desk/", partOfSpeech: "Noun phrase", vietnamese: "Bàn làm việc", definition: "A table used in an office for writing, reading, or using a computer.", example: "Every new employee is provided with a spacious office desk.", exampleTranslation: "Mỗi nhân viên mới đều được cung cấp một bàn làm việc rộng rãi." },
+        { unit: 2, word: "Reception desk", phonetic: "/rɪˈsep.ʃən ˌdesk/", partOfSpeech: "Noun phrase", vietnamese: "Quầy lễ tân", definition: "The counter near the entrance of an office where visitors are greeted.", example: "Please sign in at the reception desk upon arrival.", exampleTranslation: "Vui lòng đăng ký tại quầy lễ tân ngay khi đến nơi." },
+        { unit: 2, word: "Shelf", phonetic: "/ʃelf/", partOfSpeech: "Noun", vietnamese: "Kệ", definition: "A flat board fixed horizontally to a wall or inside a cupboard for storing items.", example: "Put the reference dictionaries on the top shelf.", exampleTranslation: "Hãy đặt các cuốn từ điển tham khảo lên kệ trên cùng." },
+        { unit: 2, word: "Shelves", phonetic: "/ʃelvz/", partOfSpeech: "Noun (plural)", vietnamese: "Các kệ", definition: "Plural form of shelf; multiple flat boards for storage.", example: "The storage room has four rows of heavy-duty shelves.", exampleTranslation: "Phòng kho có bốn dãy kệ chịu lực tốt." },
+        { unit: 2, word: "Office chair", phonetic: "/ˈɒf.ɪs tʃeər/", partOfSpeech: "Noun phrase", vietnamese: "Ghế văn phòng", definition: "A swivel chair designed for comfort while working at a desk.", example: "An ergonomic office chair helps prevent back pain.", exampleTranslation: "Một chiếc ghế văn phòng công thái học giúp ngăn ngừa đau lưng." },
+        { unit: 2, word: "Traditional", phonetic: "/trəˈdɪʃ.ən.əl/", partOfSpeech: "Adjective", vietnamese: "Truyền thống", definition: "Following long-established styles or customs rather than modern trends.", example: "The law firm prefers traditional wooden desks in the boardroom.", exampleTranslation: "Công ty luật ưa chuộng những chiếc bàn gỗ truyền thống trong phòng họp." },
+        { unit: 2, word: "Modern", phonetic: "/ˈmɒd.ən/", partOfSpeech: "Adjective", vietnamese: "Hiện đại", definition: "Designed and made using the most recent ideas and styles.", example: "Our new branch features a bright, modern workspace.", exampleTranslation: "Chi nhánh mới của chúng tôi có không gian làm việc sáng sủa và hiện đại." },
+        { unit: 2, word: "Retailer", phonetic: "/ˈriː.teɪ.lər/", partOfSpeech: "Noun", vietnamese: "Nhà bán lẻ", definition: "A business or person that sells goods directly to consumers.", example: "We bought our chairs from a reputable local furniture retailer.", exampleTranslation: "Chúng tôi đã mua ghế từ một nhà bán lẻ nội thất uy tín tại địa phương." },
+        { unit: 2, word: "A large selection of", phonetic: "/ə lɑːdʒ sɪˈlek.ʃən əv/", partOfSpeech: "Phrase", vietnamese: "Nhiều sự lựa chọn", definition: "A wide variety of different items available to choose from.", example: "Their catalog offers a large selection of ergonomic chairs.", exampleTranslation: "Danh mục của họ cung cấp nhiều sự lựa chọn về ghế công thái học." },
+        { unit: 2, word: "Brand new line", phonetic: "/ˌbrænd ˈnjuː laɪn/", partOfSpeech: "Noun phrase", vietnamese: "Dòng sản phẩm mới", definition: "A completely new range of products introduced by a company.", example: "The supplier just launched a brand new line of standing desks.", exampleTranslation: "Nhà cung cấp vừa ra mắt một dòng sản phẩm mới gồm các loại bàn đứng." },
+        { unit: 2, word: "Delivery charge", phonetic: "/dɪˈlɪv.ər.i tʃɑːdʒ/", partOfSpeech: "Noun phrase", vietnamese: "Phí giao hàng", definition: "The fee paid for transporting purchased goods to the buyer's address.", example: "Orders over $500 qualify for free delivery without any delivery charge.", exampleTranslation: "Các đơn hàng trên 500 đô la được miễn phí vận chuyển mà không mất phí giao hàng." },
+
+        // UNIT 3: Office Documents
+        { unit: 3, word: "Document", phonetic: "/ˈdɒk.jə.mənt/", partOfSpeech: "Noun", vietnamese: "Tài liệu", definition: "An official paper or electronic file that provides information or evidence.", example: "Please review this document carefully before sending it to the client.", exampleTranslation: "Vui lòng xem xét kỹ tài liệu này trước khi gửi cho khách hàng." },
+        { unit: 3, word: "Prepare", phonetic: "/prɪˈpeər/", partOfSpeech: "Verb", vietnamese: "Chuẩn bị", definition: "To make something ready for use or consideration.", example: "The secretary needs to prepare the agenda for tomorrow's meeting.", exampleTranslation: "Thư ký cần chuẩn bị chương trình nghị sự cho cuộc họp ngày mai." },
+        { unit: 3, word: "Fax", phonetic: "/fæks/", partOfSpeech: "Noun / Verb", vietnamese: "Máy fax / gửi fax", definition: "A machine or method for sending exact copies of documents over a telephone line.", example: "Could you fax the signed contract to their head office?", exampleTranslation: "Bạn có thể gửi fax bản hợp đồng đã ký tới trụ sở chính của họ không?" },
+        { unit: 3, word: "Memo", phonetic: "/ˈmem.əʊ/", partOfSpeech: "Noun", vietnamese: "Bản ghi nhớ", definition: "A short official note sent from one person to another within the same organization.", example: "Management sent a memo regarding the new holiday schedule.", exampleTranslation: "Ban giám đốc đã gửi một bản ghi nhớ về lịch nghỉ lễ mới." },
+        { unit: 3, word: "Keep track of", phonetic: "/kiːp ˈtræk əv/", partOfSpeech: "Phrase", vietnamese: "Theo dõi", definition: "To continue to be informed or know about the status of something.", example: "We use a spreadsheet to keep track of all incoming invoices.", exampleTranslation: "Chúng tôi sử dụng bảng tính để theo dõi tất cả các hóa đơn gửi đến." },
+        { unit: 3, word: "Receipt", phonetic: "/rɪˈsiːt/", partOfSpeech: "Noun", vietnamese: "Biên lai", definition: "A written acknowledgment that money or goods have been received.", example: "Always keep your taxi receipt to claim travel expenses.", exampleTranslation: "Luôn giữ lại biên lai taxi để thanh toán chi phí đi lại." },
+        { unit: 3, word: "Business letter", phonetic: "/ˈbɪz.nɪs ˌlet.ər/", partOfSpeech: "Noun phrase", vietnamese: "Thư thương mại", definition: "A formal letter written from one company to another or to a client.", example: "A business letter should always maintain a polite and professional tone.", exampleTranslation: "Một bức thư thương mại phải luôn duy trì giọng văn lịch sự và chuyên nghiệp." },
+        { unit: 3, word: "Fill out", phonetic: "/fɪl aʊt/", partOfSpeech: "Phrasal verb", vietnamese: "Điền vào", definition: "To complete a form by writing requested information in the blank spaces.", example: "Please fill out this registration form in block capitals.", exampleTranslation: "Vui lòng điền vào mẫu đăng ký này bằng chữ in hoa." },
+        { unit: 3, word: "Order form", phonetic: "/ˈɔː.dər ˌfɔːm/", partOfSpeech: "Noun phrase", vietnamese: "Mẫu đơn đặt hàng", definition: "A printed or online document used by customers to request products.", example: "Complete the order form and email it to our sales team.", exampleTranslation: "Hãy hoàn thành mẫu đơn đặt hàng và gửi email cho đội ngũ kinh doanh của chúng tôi." },
+        { unit: 3, word: "Secretary", phonetic: "/ˈsek.rə.tər.i/", partOfSpeech: "Noun", vietnamese: "Thư ký", definition: "An employee who handles correspondence, schedules, and administrative tasks.", example: "The director's secretary arranged my flight and hotel booking.", exampleTranslation: "Thư ký của giám đốc đã sắp xếp vé máy bay và đặt phòng khách sạn cho tôi." },
+        { unit: 3, word: "Client", phonetic: "/ˈklaɪ.ənt/", partOfSpeech: "Noun", vietnamese: "Khách hàng", definition: "A person or organization using the services of a professional company.", example: "We are meeting an important client at 2 PM today.", exampleTranslation: "Chúng tôi sẽ gặp một khách hàng quan trọng vào lúc 2 giờ chiều nay." },
+        { unit: 3, word: "Law firm", phonetic: "/ˈlɔː ˌfɜːm/", partOfSpeech: "Noun phrase", vietnamese: "Công ty luật", definition: "A business entity formed by one or more lawyers to practice law.", example: "She works as a legal secretary at a prestigious law firm.", exampleTranslation: "Cô ấy làm thư ký pháp lý tại một công ty luật danh tiếng." },
+        { unit: 3, word: "Cover letter", phonetic: "/ˈkʌv.ər ˌlet.ər/", partOfSpeech: "Noun phrase", vietnamese: "Thư xin việc", definition: "A letter sent with a resume to explain the applicant's qualifications and interest.", example: "Tailor your cover letter to highlight your administrative skills.", exampleTranslation: "Hãy điều chỉnh thư xin việc của bạn để làm nổi bật các kỹ năng hành chính." },
+
+        // UNIT 4: Greeting Visitors
+        { unit: 4, word: "Receptionist", phonetic: "/rɪˈsep.ʃən.ɪst/", partOfSpeech: "Noun", vietnamese: "Nhân viên lễ tân", definition: "A person employed to greet visitors and answer telephones at the front desk.", example: "The receptionist welcomed the guests with a warm smile.", exampleTranslation: "Nhân viên lễ tân chào đón các vị khách bằng một nụ cười ấm áp." },
+        { unit: 4, word: "Greet", phonetic: "/ɡriːt/", partOfSpeech: "Verb", vietnamese: "Chào đón", definition: "To welcome someone politely when they arrive.", example: "Always stand up to greet visitors when they enter the lobby.", exampleTranslation: "Luôn đứng dậy để chào đón khách khi họ bước vào sảnh." },
+        { unit: 4, word: "Welcomed", phonetic: "/ˈwel.kəmd/", partOfSpeech: "Adjective / Verb", vietnamese: "Được chào đón", definition: "Greeted in a polite, friendly, and warm way.", example: "Our international partners felt genuinely welcomed at our office.", exampleTranslation: "Các đối tác quốc tế của chúng tôi cảm thấy thực sự được chào đón tại văn phòng." },
+        { unit: 4, word: "Introduce yourself", phonetic: "/ˌɪn.trəˈdʒuːs jɔːˈself/", partOfSpeech: "Phrase", vietnamese: "Tự giới thiệu", definition: "To tell someone your name and role when meeting for the first time.", example: "When answering the phone, clearly introduce yourself and your company.", exampleTranslation: "Khi trả lời điện thoại, hãy tự giới thiệu rõ ràng tên bạn và công ty." },
+        { unit: 4, word: "Introduction", phonetic: "/ˌɪn.trəˈdʌk.ʃən/", partOfSpeech: "Noun", vietnamese: "Lời giới thiệu", definition: "The act of telling people each other's names so they can get to know one another.", example: "The manager made a brief introduction before starting the presentation.", exampleTranslation: "Người quản lý đã đưa ra lời giới thiệu ngắn gọn trước khi bắt đầu bài thuyết trình." },
+        { unit: 4, word: "Explain", phonetic: "/ɪkˈspleɪn/", partOfSpeech: "Verb", vietnamese: "Giải thích", definition: "To make an idea or situation clear by describing it in detail.", example: "Let me explain how to reach the conference room on the fifth floor.", exampleTranslation: "Hãy để tôi giải thích cách đi đến phòng hội nghị ở tầng năm." },
+        { unit: 4, word: "Title", phonetic: "/ˈtaɪ.təl/", partOfSpeech: "Noun", vietnamese: "Chức danh", definition: "A name that describes someone's job or position in an organization.", example: "Her official title is Senior Executive Assistant.", exampleTranslation: "Chức danh chính thức của cô ấy là Trợ lý Điều hành Cấp cao." },
+        { unit: 4, word: "Meet", phonetic: "/miːt/", partOfSpeech: "Verb", vietnamese: "Gặp", definition: "To come together with someone at a planned time and place.", example: "Mr. Tan will come down to the lobby to meet you shortly.", exampleTranslation: "Ông Tan sẽ xuống sảnh để gặp bạn ngay bây giờ." },
+        { unit: 4, word: "Small talk", phonetic: "/ˈsmɔːl ˌtɔːk/", partOfSpeech: "Noun phrase", vietnamese: "Trò chuyện xã giao", definition: "Polite conversation about unimportant or uncontroversial matters, like the weather.", example: "Making polite small talk helps visitors relax while waiting.", exampleTranslation: "Trò chuyện xã giao lịch sự giúp khách thư giãn trong lúc chờ đợi." },
+        { unit: 4, word: "Sign in", phonetic: "/saɪn ɪn/", partOfSpeech: "Phrasal verb", vietnamese: "Đăng ký / ghi tên", definition: "To write one's name and arrival time in a register upon entering a building.", example: "All visitors must sign in at the security desk.", exampleTranslation: "Tất cả khách đến thăm phải đăng ký ghi tên tại bàn bảo vệ." },
+        { unit: 4, word: "Visitor’s pass", phonetic: "/ˈvɪz.ɪ.təz ˌpɑːs/", partOfSpeech: "Noun phrase", vietnamese: "Thẻ khách", definition: "A temporary badge giving a guest permission to enter a building.", example: "Please wear your visitor’s pass visibly at all times.", exampleTranslation: "Vui lòng đeo thẻ khách ở nơi dễ nhìn thấy trong suốt thời gian ở đây." },
+        { unit: 4, word: "First impression", phonetic: "/ˌfɜːst ɪmˈpreʃ.ən/", partOfSpeech: "Noun phrase", vietnamese: "Ấn tượng đầu tiên", definition: "The initial opinion formed about someone or a company upon first meeting.", example: "A tidy reception area creates a positive first impression.", exampleTranslation: "Một khu vực lễ tân gọn gàng tạo nên ấn tượng đầu tiên tích cực." },
+        { unit: 4, word: "Professional", phonetic: "/prəˈfeʃ.ən.əl/", partOfSpeech: "Adjective", vietnamese: "Chuyên nghiệp", definition: "Showing high standards of skill, competence, and polite behavior at work.", example: "She remained calm and professional even during busy hours.", exampleTranslation: "Cô ấy vẫn giữ thái độ bình tĩnh và chuyên nghiệp ngay cả trong giờ cao điểm." },
+
+        // UNIT 5: Qualities of a Good Employee
+        { unit: 5, word: "Quality", phonetic: "/ˈkwɒl.ə.ti/", partOfSpeech: "Noun", vietnamese: "Phẩm chất", definition: "A distinctive attribute or characteristic possessed by someone.", example: "Punctuality is an essential quality for any administrative staff.", exampleTranslation: "Đúng giờ là một phẩm chất thiết yếu đối với bất kỳ nhân viên hành chính nào." },
+        { unit: 5, word: "Hard-working", phonetic: "/ˌhɑːdˈwɜː.kɪŋ/", partOfSpeech: "Adjective", vietnamese: "Chăm chỉ", definition: "Tending to work with energy and commitment; diligent.", example: "He is a hard-working employee who always meets his deadlines.", exampleTranslation: "Anh ấy là một nhân viên chăm chỉ và luôn hoàn thành công việc đúng hạn." },
+        { unit: 5, word: "Organized", phonetic: "/ˈɔː.ɡən.aɪzd/", partOfSpeech: "Adjective", vietnamese: "Có tổ chức", definition: "Able to plan one's work and keep things in neat order.", example: "An organized secretary can find any document within seconds.", exampleTranslation: "Một thư ký có tổ chức có thể tìm thấy bất kỳ tài liệu nào chỉ trong vài giây." },
+        { unit: 5, word: "Efficient", phonetic: "/ɪˈfɪʃ.ənt/", partOfSpeech: "Adjective", vietnamese: "Hiệu quả", definition: "Working in a well-organized way without wasting time or resources.", example: "Our new digital filing system is much more efficient.", exampleTranslation: "Hệ thống lưu trữ kỹ thuật số mới của chúng ta hiệu quả hơn nhiều." },
+        { unit: 5, word: "Reliable", phonetic: "/rɪˈlaɪ.ə.bəl/", partOfSpeech: "Adjective", vietnamese: "Đáng tin cậy", definition: "Consistently good in quality or performance; able to be trusted.", example: "We need a reliable assistant to handle confidential client data.", exampleTranslation: "Chúng tôi cần một trợ lý đáng tin cậy để xử lý dữ liệu bảo mật của khách hàng." },
+        { unit: 5, word: "Successful", phonetic: "/səkˈses.fəl/", partOfSpeech: "Adjective", vietnamese: "Thành công", definition: "Accomplishing an aim or purpose.", example: "Good teamwork is the key to a successful project.", exampleTranslation: "Làm việc nhóm tốt là chìa khóa cho một dự án thành công." },
+        { unit: 5, word: "Qualified", phonetic: "/ˈkwɒl.ɪ.faɪd/", partOfSpeech: "Adjective", vietnamese: "Đủ trình độ", definition: "Officially recognized as being trained to perform a particular job.", example: "She is fully qualified to manage international correspondence.", exampleTranslation: "Cô ấy hoàn toàn đủ trình độ để quản lý thư tín quốc tế." },
+        { unit: 5, word: "Experience", phonetic: "/ɪkˈspɪə.ri.əns/", partOfSpeech: "Noun", vietnamese: "Kinh nghiệm", definition: "Practical knowledge and skill gained from doing a job over time.", example: "Applicants should have at least two years of office experience.", exampleTranslation: "Ứng viên nên có ít nhất hai năm kinh nghiệm làm việc văn phòng." },
+        { unit: 5, word: "Friendly", phonetic: "/ˈfrend.li/", partOfSpeech: "Adjective", vietnamese: "Thân thiện", definition: "Kind, pleasant, and easy to talk to.", example: "A friendly attitude makes the workplace much more enjoyable.", exampleTranslation: "Thái độ thân thiện làm cho nơi làm việc trở nên dễ chịu hơn nhiều." },
+        { unit: 5, word: "Polite", phonetic: "/pəˈlaɪt/", partOfSpeech: "Adjective", vietnamese: "Lịch sự", definition: "Having or showing behavior that is respectful and considerate of others.", example: "Always be polite when dealing with difficult customers.", exampleTranslation: "Luôn tỏ ra lịch sự khi làm việc với những khách hàng khó tính." },
+        { unit: 5, word: "Familiar", phonetic: "/fəˈmɪl.i.ər/", partOfSpeech: "Adjective", vietnamese: "Quen thuộc", definition: "Having a good knowledge of something.", example: "Are you familiar with Microsoft Excel and database software?", exampleTranslation: "Bạn có quen thuộc với Microsoft Excel và phần mềm cơ sở dữ liệu không?" },
+        { unit: 5, word: "Personal assistant (PA)", phonetic: "/ˌpɜː.sən.əl əˈsɪs.tənt/", partOfSpeech: "Noun phrase", vietnamese: "Trợ lý cá nhân", definition: "Someone who works closely with a senior manager to organize their schedule and tasks.", example: "As a Personal Assistant, she manages the CEO's daily calendar.", exampleTranslation: "Với vai trò là Trợ lý cá nhân, cô ấy quản lý lịch trình hằng ngày của Giám đốc điều hành." },
+
+        // UNIT 6: Departments
+        { unit: 6, word: "Purchasing department", phonetic: "/ˈpɜː.tʃə.sɪŋ dɪˌpɑːt.mənt/", partOfSpeech: "Noun phrase", vietnamese: "Phòng mua hàng", definition: "The division responsible for buying goods and services for a company.", example: "Send the supplier's quotation directly to the purchasing department.", exampleTranslation: "Hãy gửi báo giá của nhà cung cấp trực tiếp cho phòng mua hàng." },
+        { unit: 6, word: "Employee", phonetic: "/ɪmˈplɔɪ.iː/", partOfSpeech: "Noun", vietnamese: "Nhân viên", definition: "A person employed for wages or salary.", example: "Every employee must attend the annual safety training.", exampleTranslation: "Mọi nhân viên đều phải tham dự khóa đào tạo an toàn hằng năm." },
+        { unit: 6, word: "Marketing department", phonetic: "/ˈmɑː.kɪ.tɪŋ dɪˌpɑːt.mənt/", partOfSpeech: "Noun phrase", vietnamese: "Phòng tiếp thị", definition: "The division responsible for promoting and advertising a company's products.", example: "The marketing department is designing a new social media campaign.", exampleTranslation: "Phòng tiếp thị đang thiết kế một chiến dịch truyền thông xã hội mới." },
+        { unit: 6, word: "Sales department", phonetic: "/ˈseɪlz dɪˌpɑːt.mənt/", partOfSpeech: "Noun phrase", vietnamese: "Phòng kinh doanh", definition: "The division responsible for selling products and generating revenue.", example: "Our sales department exceeded its quarterly target by 15%.", exampleTranslation: "Phòng kinh doanh của chúng tôi đã vượt mục tiêu quý 15%." },
+        { unit: 6, word: "Client", phonetic: "/ˈklaɪ.ənt/", partOfSpeech: "Noun", vietnamese: "Khách hàng", definition: "A customer who receives professional services from a business.", example: "Our sales team maintains strong relationships with every client.", exampleTranslation: "Đội ngũ kinh doanh của chúng tôi duy trì mối quan hệ bền chặt với mọi khách hàng." },
+        { unit: 6, word: "Human resources department", phonetic: "/ˌhjuː.mən rɪˈzɔː.sɪz dɪˌpɑːt.mənt/", partOfSpeech: "Noun phrase", vietnamese: "Phòng nhân sự", definition: "The department that deals with hiring, training, and employee welfare.", example: "Submit your leave application to the human resources department.", exampleTranslation: "Hãy nộp đơn xin nghỉ phép của bạn cho phòng nhân sự." },
+        { unit: 6, word: "Inquire", phonetic: "/ɪnˈkwaɪər/", partOfSpeech: "Verb", vietnamese: "Hỏi / tìm hiểu", definition: "To ask for information from someone.", example: "A candidate called to inquire about the status of her application.", exampleTranslation: "Một ứng viên đã gọi điện để hỏi về tình trạng hồ sơ của cô ấy." },
+        { unit: 6, word: "Vacancy", phonetic: "/ˈveɪ.kən.si/", partOfSpeech: "Noun", vietnamese: "Vị trí tuyển dụng còn trống", definition: "An unoccupied job or position that is available to be filled.", example: "We currently have a vacancy for a bilingual receptionist.", exampleTranslation: "Hiện tại chúng tôi đang có một vị trí trống cho lễ tân song ngữ." },
+        { unit: 6, word: "Talented", phonetic: "/ˈtæl.ən.tɪd/", partOfSpeech: "Adjective", vietnamese: "Tài năng", definition: "Having a natural aptitude or skill for something.", example: "The company is looking for talented young professionals.", exampleTranslation: "Công ty đang tìm kiếm những chuyên gia trẻ tài năng." },
+        { unit: 6, word: "Graphic designer", phonetic: "/ˌɡræf.ɪk dɪˈzaɪ.nər/", partOfSpeech: "Noun phrase", vietnamese: "Nhà thiết kế đồ họa", definition: "A person who creates visual concepts and layouts for publications or ads.", example: "Our graphic designer created the layout for the annual report.", exampleTranslation: "Nhà thiết kế đồ họa của chúng tôi đã tạo bố cục cho báo cáo thường niên." },
+        { unit: 6, word: "Recruitment", phonetic: "/rɪˈkruːt.mənt/", partOfSpeech: "Noun", vietnamese: "Việc tuyển dụng", definition: "The process of finding and hiring the best-qualified candidate for a job.", example: "The recruitment process includes two rounds of interviews.", exampleTranslation: "Quy trình tuyển dụng bao gồm hai vòng phỏng vấn." },
+        { unit: 6, word: "Hire", phonetic: "/haɪər/", partOfSpeech: "Verb", vietnamese: "Tuyển dụng", definition: "To employ someone for wages or a salary.", example: "We plan to hire three new assistants next month.", exampleTranslation: "Chúng tôi dự định tuyển dụng ba trợ lý mới vào tháng tới." },
+        { unit: 6, word: "Brochure", phonetic: "/ˈbrəʊ.ʃər/", partOfSpeech: "Noun", vietnamese: "Tờ quảng cáo", definition: "A small book or magazine containing pictures and information about a product.", example: "Pick up a company brochure at the reception counter.", exampleTranslation: "Hãy lấy một tờ quảng cáo của công ty tại quầy lễ tân." },
+
+        // UNIT 7: Answering the Phone
+        { unit: 7, word: "Etiquette", phonetic: "/ˈet.ɪ.ket/", partOfSpeech: "Noun", vietnamese: "Phép lịch sự", definition: "The customary code of polite behavior in society or a profession.", example: "Proper telephone etiquette is vital when representing your company.", exampleTranslation: "Phép lịch sự qua điện thoại đúng mực rất quan trọng khi đại diện cho công ty bạn." },
+        { unit: 7, word: "Stressed", phonetic: "/strest/", partOfSpeech: "Adjective", vietnamese: "Căng thẳng", definition: "Experiencing mental or emotional strain or tension.", example: "Try not to sound stressed even when all phone lines are ringing.", exampleTranslation: "Cố gắng đừng tỏ ra căng thẳng ngay cả khi tất cả các đường dây đều đang reo." },
+        { unit: 7, word: "Courteous", phonetic: "/ˈkɜː.ti.əs/", partOfSpeech: "Adjective", vietnamese: "Lịch thiệp", definition: "Polite, respectful, and considerate in manner.", example: "Our receptionists are trained to be courteous to every caller.", exampleTranslation: "Nhân viên lễ tân của chúng tôi được đào tạo để luôn lịch thiệp với mọi người gọi." },
+        { unit: 7, word: "Professional", phonetic: "/prəˈfeʃ.ən.əl/", partOfSpeech: "Adjective", vietnamese: "Chuyên nghiệp", definition: "Competent, skillful, and appropriate for a business environment.", example: "Always answer business calls with a clear, professional greeting.", exampleTranslation: "Luôn trả lời các cuộc gọi công việc bằng lời chào rõ ràng và chuyên nghiệp." },
+        { unit: 7, word: "Policy", phonetic: "/ˈpɒl.ə.si/", partOfSpeech: "Noun", vietnamese: "Chính sách", definition: "A set of rules or guidelines adopted by an organization.", example: "It is company policy to answer the phone within three rings.", exampleTranslation: "Chính sách của công ty là trả lời điện thoại trong vòng ba hồi chuông." },
+        { unit: 7, word: "Ring", phonetic: "/rɪŋ/", partOfSpeech: "Verb / Noun", vietnamese: "Reo chuông", definition: "To make a clear resonant sound, as a telephone does when someone calls.", example: "Don't let the phone ring too long before picking it up.", exampleTranslation: "Đừng để điện thoại reo chuông quá lâu trước khi nhấc máy." },
+        { unit: 7, word: "Caller", phonetic: "/ˈkɔː.lər/", partOfSpeech: "Noun", vietnamese: "Người gọi điện", definition: "A person who makes a telephone call.", example: "Ask the caller for their name and the reason for their call.", exampleTranslation: "Hãy hỏi người gọi tên của họ và lý do cuộc gọi." },
+        { unit: 7, word: "Transfer a call", phonetic: "/trænsˈfɜːr ə kɔːl/", partOfSpeech: "Phrase", vietnamese: "Chuyển cuộc gọi", definition: "To connect a telephone caller to another extension or person.", example: "Please hold the line while I transfer your call to Mr. Lee.", exampleTranslation: "Vui lòng giữ máy trong khi tôi chuyển cuộc gọi của bạn cho ông Lee." },
+        { unit: 7, word: "Announce", phonetic: "/əˈnaʊns/", partOfSpeech: "Verb", vietnamese: "Thông báo", definition: "To inform someone formally of a caller's name before connecting them.", example: "Always announce the caller before transferring the call to your boss.", exampleTranslation: "Luôn thông báo tên người gọi trước khi chuyển cuộc gọi cho sếp của bạn." },
+        { unit: 7, word: "Connect", phonetic: "/kəˈnekt/", partOfSpeech: "Verb", vietnamese: "Kết nối", definition: "To join two telephone lines so that people can speak to each other.", example: "I am connecting you to the accounting department now.", exampleTranslation: "Bây giờ tôi đang kết nối bạn với phòng kế toán." },
+        { unit: 7, word: "Put on hold", phonetic: "/pʊt ɒn həʊld/", partOfSpeech: "Phrase", vietnamese: "Giữ máy", definition: "To keep a caller waiting on the telephone line until someone can speak to them.", example: "Ask permission before you put a caller on hold.", exampleTranslation: "Hãy xin phép trước khi bạn yêu cầu người gọi giữ máy." },
+        { unit: 7, word: "Leave a message", phonetic: "/liːv ə ˈmes.ɪdʒ/", partOfSpeech: "Phrase", vietnamese: "Để lại lời nhắn", definition: "To record or give information to be passed on to someone who is unavailable.", example: "Ms. Davis is in a meeting; would you like to leave a message?", exampleTranslation: "Cô Davis đang họp; bạn có muốn để lại lời nhắn không?" },
+
+        // UNIT 8: Making Appointments
+        { unit: 8, word: "Appointment", phonetic: "/əˈpɔɪnt.mənt/", partOfSpeech: "Noun", vietnamese: "Cuộc hẹn", definition: "An arrangement to meet someone at a particular time and place.", example: "I have a 10 AM appointment with the marketing director.", exampleTranslation: "Tôi có một cuộc hẹn lúc 10 giờ sáng với giám đốc tiếp thị." },
+        { unit: 8, word: "Arrange", phonetic: "/əˈreɪndʒ/", partOfSpeech: "Verb", vietnamese: "Sắp xếp", definition: "To plan and organize an event or meeting.", example: "Could you arrange a meeting between Mr. Brown and the supplier?", exampleTranslation: "Bạn có thể sắp xếp một cuộc họp giữa ông Brown và nhà cung cấp không?" },
+        { unit: 8, word: "Arrangement", phonetic: "/əˈreɪndʒ.mənt/", partOfSpeech: "Noun", vietnamese: "Sự sắp xếp", definition: "A plan or preparation for a future event.", example: "Let me confirm the travel arrangements for next week's conference.", exampleTranslation: "Hãy để tôi xác nhận sự sắp xếp đi lại cho hội nghị tuần tới." },
+        { unit: 8, word: "Book", phonetic: "/bʊk/", partOfSpeech: "Verb", vietnamese: "Đặt trước", definition: "To reserve a room, seat, or time slot in advance.", example: "Please book Conference Room B for Thursday afternoon.", exampleTranslation: "Vui lòng đặt trước Phòng Hội nghị B cho chiều thứ Năm." },
+        { unit: 8, word: "Reschedule", phonetic: "/ˌriːˈʃed.juːl/", partOfSpeech: "Verb", vietnamese: "Đổi lịch", definition: "To change the time or date of a planned event.", example: "Due to his flight delay, we must reschedule tomorrow's meeting.", exampleTranslation: "Do chuyến bay của ông ấy bị hoãn, chúng ta phải đổi lịch cuộc họp ngày mai." },
+        { unit: 8, word: "Make a call", phonetic: "/meɪk ə kɔːl/", partOfSpeech: "Phrase", vietnamese: "Gọi điện", definition: "To telephone someone.", example: "I need to make a quick call to confirm our lunch meeting.", exampleTranslation: "Tôi cần gọi điện nhanh để xác nhận buổi gặp ăn trưa của chúng ta." },
+        { unit: 8, word: "Free", phonetic: "/friː/", partOfSpeech: "Adjective", vietnamese: "Rảnh", definition: "Not busy or occupied; available.", example: "Are you free on Friday morning at 9:30?", exampleTranslation: "Bạn có rảnh vào sáng thứ Sáu lúc 9:30 không?" },
+        { unit: 8, word: "Available", phonetic: "/əˈveɪ.lə.bəl/", partOfSpeech: "Adjective", vietnamese: "Có thời gian / rảnh", definition: "Able to be reached or free to attend a meeting.", example: "Mr. Wilson is available after 3 PM today.", exampleTranslation: "Ông Wilson có thời gian rảnh sau 3 giờ chiều nay." },
+        { unit: 8, word: "Clarify", phonetic: "/ˈklær.ɪ.faɪ/", partOfSpeech: "Verb", vietnamese: "Làm rõ", definition: "To make a statement or situation less confused and more clearly comprehensible.", example: "I am calling to clarify the exact location of our meeting.", exampleTranslation: "Tôi gọi điện để làm rõ địa điểm chính xác của cuộc họp chúng ta." },
+        { unit: 8, word: "Contact details", phonetic: "/ˈkɒn.tækt ˌdiː.teɪlz/", partOfSpeech: "Noun phrase", vietnamese: "Chi tiết liên hệ", definition: "Information such as phone number and email address used to reach someone.", example: "Please leave your contact details so we can send you the confirmation.", exampleTranslation: "Vui lòng để lại chi tiết liên hệ để chúng tôi gửi xác nhận cho bạn." },
+        { unit: 8, word: "Scheduling details", phonetic: "/ˈʃed.juː.lɪŋ ˌdiː.teɪlz/", partOfSpeech: "Noun phrase", vietnamese: "Chi tiết lịch hẹn", definition: "Specific information regarding the date, time, and duration of an appointment.", example: "Check the email for all the scheduling details of the seminar.", exampleTranslation: "Hãy kiểm tra email để biết tất cả chi tiết lịch hẹn của buổi hội thảo." },
+
+        // UNIT 9: Business Letters
+        { unit: 9, word: "Sender", phonetic: "/ˈsen.dər/", partOfSpeech: "Noun", vietnamese: "Người gửi", definition: "The person or organization that writes and sends a letter or package.", example: "The sender's address is usually placed at the top of a business letter.", exampleTranslation: "Địa chỉ của người gửi thường được đặt ở đầu một bức thư thương mại." },
+        { unit: 9, word: "Recipient", phonetic: "/rɪˈsɪp.i.ənt/", partOfSpeech: "Noun", vietnamese: "Người nhận", definition: "The person or organization that receives a letter or message.", example: "Make sure you spell the recipient's name and title correctly.", exampleTranslation: "Hãy đảm bảo bạn viết đúng chính tả tên và chức danh của người nhận." },
+        { unit: 9, word: "Salutation", phonetic: "/ˌsæl.jəˈteɪ.ʃən/", partOfSpeech: "Noun", vietnamese: "Lời chào đầu thư", definition: "The opening greeting in a letter, such as 'Dear Mr. Smith'.", example: "Use a formal salutation when writing to a new business partner.", exampleTranslation: "Hãy dùng lời chào đầu thư trang trọng khi viết cho một đối tác kinh doanh mới." },
+        { unit: 9, word: "Body", phonetic: "/ˈbɒd.i/", partOfSpeech: "Noun", vietnamese: "Phần nội dung chính", definition: "The main part of a letter or document containing the core message.", example: "State the purpose of your letter clearly in the first paragraph of the body.", exampleTranslation: "Nêu rõ mục đích bức thư của bạn trong đoạn đầu tiên của phần nội dung chính." },
+        { unit: 9, word: "Keep it brief", phonetic: "/kiːp ɪt briːf/", partOfSpeech: "Phrase", vietnamese: "Giữ nội dung ngắn gọn", definition: "To express something using only a few words; to be concise.", example: "Busy executives appreciate it when you keep it brief.", exampleTranslation: "Các nhà điều hành bận rộn rất trân trọng khi bạn giữ nội dung ngắn gọn." },
+        { unit: 9, word: "Pertinent", phonetic: "/ˈpɜː.tɪ.nənt/", partOfSpeech: "Adjective", vietnamese: "Có liên quan", definition: "Relevant or applicable to a particular matter.", example: "Include only pertinent facts in your summary report.", exampleTranslation: "Chỉ đưa vào những sự kiện có liên quan trong báo cáo tóm tắt của bạn." },
+        { unit: 9, word: "Closing", phonetic: "/ˈkləʊ.zɪŋ/", partOfSpeech: "Noun", vietnamese: "Lời kết thư", definition: "The polite phrase used to end a letter before the signature.", example: "Choose an appropriate closing that matches your opening salutation.", exampleTranslation: "Hãy chọn một lời kết thư phù hợp với lời chào đầu thư của bạn." },
+        { unit: 9, word: "Sincerely yours", phonetic: "/sɪnˈsɪə.li jɔːz/", partOfSpeech: "Phrase", vietnamese: "Trân trọng", definition: "A standard formal closing used at the end of a business letter.", example: "End the letter with 'Sincerely yours' followed by your signature.", exampleTranslation: "Kết thúc bức thư bằng 'Trân trọng' và theo sau là chữ ký của bạn." },
+        { unit: 9, word: "Respectfully yours", phonetic: "/rɪˈspekt.fəl.i jɔːz/", partOfSpeech: "Phrase", vietnamese: "Kính trọng", definition: "A very formal closing used when writing to someone of high authority.", example: "She signed the formal invitation with 'Respectfully yours'.", exampleTranslation: "Cô ấy ký dưới bức thư mời trang trọng bằng cụm từ 'Kính trọng'." },
+        { unit: 9, word: "Signature", phonetic: "/ˈsɪɡ.nə.tʃər/", partOfSpeech: "Noun", vietnamese: "Chữ ký", definition: "A person's name written in a distinctive way as a form of identification.", example: "Leave four blank lines for the manager's handwritten signature.", exampleTranslation: "Hãy chừa bốn dòng trống cho chữ ký viết tay của người quản lý." },
+        { unit: 9, word: "Attach", phonetic: "/əˈtætʃ/", partOfSpeech: "Verb", vietnamese: "Đính kèm", definition: "To join or include an extra document with a letter or email.", example: "Please find the updated price list attached to this email.", exampleTranslation: "Vui lòng xem bảng giá cập nhật được đính kèm trong email này." },
+        { unit: 9, word: "Purchase order", phonetic: "/ˈpɜː.tʃəs ˌɔː.dər/", partOfSpeech: "Noun phrase", vietnamese: "Đơn đặt hàng", definition: "An official document issued by a buyer committing to pay for specific goods.", example: "We cannot ship the equipment until we receive your purchase order.", exampleTranslation: "Chúng tôi không thể giao thiết bị cho đến khi nhận được đơn đặt hàng của bạn." },
+
+        // UNIT 10: Graphs and Charts
+        { unit: 10, word: "Line graph", phonetic: "/ˈlaɪn ˌɡrɑːf/", partOfSpeech: "Noun phrase", vietnamese: "Biểu đồ đường", definition: "A chart that uses points connected by lines to show changes over time.", example: "This line graph shows our monthly revenue growth over the past year.", exampleTranslation: "Biểu đồ đường này cho thấy sự tăng trưởng doanh thu hằng tháng của chúng ta trong năm qua." },
+        { unit: 10, word: "Demonstrate", phonetic: "/ˈdem.ən.streɪt/", partOfSpeech: "Verb", vietnamese: "Minh họa", definition: "To clearly show the existence or truth of something by giving proof or data.", example: "The figures clearly demonstrate the success of our new strategy.", exampleTranslation: "Các số liệu minh họa rõ ràng sự thành công của chiến lược mới của chúng ta." },
+        { unit: 10, word: "Increase", phonetic: "/ɪnˈkriːs/", partOfSpeech: "Verb / Noun", vietnamese: "Tăng", definition: "To become or make greater in size, amount, or degree.", example: "Online sales increased by 25% in the fourth quarter.", exampleTranslation: "Doanh số bán hàng trực tuyến đã tăng 25% trong quý IV." },
+        { unit: 10, word: "Decrease", phonetic: "/dɪˈkriːs/", partOfSpeech: "Verb / Noun", vietnamese: "Giảm", definition: "To become or make smaller or fewer in size, amount, or degree.", example: "Paper consumption decreased after we switched to digital forms.", exampleTranslation: "Lượng tiêu thụ giấy đã giảm sau khi chúng ta chuyển sang biểu mẫu kỹ thuật số." },
+        { unit: 10, word: "Figure", phonetic: "/ˈfɪɡ.ər/", partOfSpeech: "Noun", vietnamese: "Số liệu", definition: "A number, especially one forming part of official data or statistics.", example: "Please double-check the export figures in Table 2.", exampleTranslation: "Vui lòng kiểm tra lại các số liệu xuất khẩu trong Bảng 2." },
+        { unit: 10, word: "Bar graph", phonetic: "/ˈbɑː ˌɡrɑːf/", partOfSpeech: "Noun phrase", vietnamese: "Biểu đồ cột", definition: "A diagram in which data values are represented by the length of bars.", example: "The bar graph compares sales performance across five regions.", exampleTranslation: "Biểu đồ cột so sánh hiệu suất bán hàng giữa năm khu vực." },
+        { unit: 10, word: "Make a comparison", phonetic: "/meɪk ə kəmˈpær.ɪ.sən/", partOfSpeech: "Phrase", vietnamese: "Thực hiện phép so sánh", definition: "To examine two or more things in order to note similarities and differences.", example: "Let's make a comparison between this year's budget and last year's.", exampleTranslation: "Hãy thực hiện phép so sánh giữa ngân sách năm nay và năm ngoái." },
+        { unit: 10, word: "Measure up", phonetic: "/ˌmeʒ.ər ˈʌp/", partOfSpeech: "Phrasal verb", vietnamese: "Đạt tiêu chuẩn", definition: "To reach the required or expected standard.", example: "Our customer satisfaction scores measure up well against industry standards.", exampleTranslation: "Điểm hài lòng của khách hàng của chúng ta đạt tiêu chuẩn tốt so với ngành." },
+        { unit: 10, word: "Competitor", phonetic: "/kəmˈpet.ɪ.tər/", partOfSpeech: "Noun", vietnamese: "Đối thủ cạnh tranh", definition: "A rival company selling similar products or services in the same market.", example: "Our main competitor just lowered its prices by ten percent.", exampleTranslation: "Đối thủ cạnh tranh chính của chúng ta vừa giảm giá mười phần trăm." },
+        { unit: 10, word: "Pie chart", phonetic: "/ˈpaɪ ˌtʃɑːt/", partOfSpeech: "Noun phrase", vietnamese: "Biểu đồ tròn", definition: "A circular chart divided into slices to illustrate numerical proportions.", example: "The pie chart illustrates how the annual budget is divided.", exampleTranslation: "Biểu đồ tròn minh họa cách ngân sách hằng năm được phân chia." },
+        { unit: 10, word: "The big picture", phonetic: "/ðə ˌbɪɡ ˈpɪk.tʃər/", partOfSpeech: "Idiomatic phrase", vietnamese: "Bức tranh tổng thể", definition: "The overall situation or complete view of a matter rather than small details.", example: "Charts help managers see the big picture quickly during presentations.", exampleTranslation: "Biểu đồ giúp các nhà quản lý nhìn thấy bức tranh tổng thể một cách nhanh chóng trong các buổi thuyết trình." },
+
+        // UNIT 11: Writing Invitations
+        { unit: 11, word: "Social event", phonetic: "/ˈsəʊ.ʃəl ɪˌvent/", partOfSpeech: "Noun phrase", vietnamese: "Sự kiện xã hội", definition: "A gathering or party organized for people to meet and socialize.", example: "The annual company gala is our biggest social event of the year.", exampleTranslation: "Dạ tiệc thường niên của công ty là sự kiện xã hội lớn nhất trong năm của chúng tôi." },
+        { unit: 11, word: "Invitation", phonetic: "/ˌɪn.vɪˈteɪ.ʃən/", partOfSpeech: "Noun", vietnamese: "Lời mời / thiệp mời", definition: "A written or spoken request asking someone to go somewhere or do something.", example: "We sent out over two hundred invitations for the anniversary dinner.", exampleTranslation: "Chúng tôi đã gửi hơn hai trăm thiệp mời cho bữa tối kỷ niệm." },
+        { unit: 11, word: "Host", phonetic: "/həʊst/", partOfSpeech: "Noun / Verb", vietnamese: "Chủ tiệc / người tổ chức", definition: "A person or organization that receives or entertains guests.", example: "Our company will host the regional trade conference next month.", exampleTranslation: "Công ty chúng tôi sẽ là đơn vị tổ chức hội nghị thương mại khu vực vào tháng tới." },
+        { unit: 11, word: "Product launch", phonetic: "/ˈprɒd.ʌkt ˌlɔːntʃ/", partOfSpeech: "Noun phrase", vietnamese: "Sự kiện ra mắt sản phẩm", definition: "An event held to introduce a new product to the public and media.", example: "Journalists from across the country attended our smartphone product launch.", exampleTranslation: "Các nhà báo từ khắp cả nước đã tham dự sự kiện ra mắt điện thoại thông minh của chúng tôi." },
+        { unit: 11, word: "Cocktail party", phonetic: "/ˈkɒk.teɪl ˌpɑː.ti/", partOfSpeech: "Noun phrase", vietnamese: "Tiệc cocktail", definition: "A formal afternoon or evening social gathering where drinks and snacks are served.", example: "There will be a networking cocktail party after the keynote speech.", exampleTranslation: "Sẽ có một buổi tiệc cocktail giao lưu sau bài phát biểu chính." },
+        { unit: 11, word: "Attire", phonetic: "/əˈtaɪər/", partOfSpeech: "Noun", vietnamese: "Trang phục", definition: "Clothes, especially formal or special ones required for an occasion.", example: "The invitation specifies that business formal attire is required.", exampleTranslation: "Thiệp mời ghi rõ rằng yêu cầu trang phục công sở trang trọng." },
+        { unit: 11, word: "RSVP", phonetic: "/ˌɑːr.es.viːˈpiː/", partOfSpeech: "Abbreviation", vietnamese: "Vui lòng phản hồi", definition: "An abbreviation from French asking guests to confirm whether they will attend.", example: "Please RSVP to the secretary by Friday so we can finalize catering.", exampleTranslation: "Vui lòng phản hồi cho thư ký trước thứ Sáu để chúng tôi chốt danh sách tiệc." },
+        { unit: 11, word: "Accept", phonetic: "/əkˈsept/", partOfSpeech: "Verb", vietnamese: "Chấp nhận", definition: "To agree to receive or attend something offered.", example: "We are delighted to accept your kind invitation to the opening ceremony.", exampleTranslation: "Chúng tôi rất vui mừng chấp nhận lời mời trân trọng của bạn tới dự lễ khai mạc." },
+        { unit: 11, word: "Decline", phonetic: "/dɪˈklaɪn/", partOfSpeech: "Verb", vietnamese: "Từ chối", definition: "To politely refuse an invitation or offer.", example: "Unfortunately, the director had to decline the invitation due to a prior commitment.", exampleTranslation: "Thật không may, giám đốc đã phải từ chối lời mời do có lịch trình từ trước." },
+        { unit: 11, word: "Reply by date", phonetic: "/rɪˈplaɪ baɪ deɪt/", partOfSpeech: "Noun phrase", vietnamese: "Hạn phản hồi", definition: "The final date by which guests should respond to an invitation.", example: "Make sure the reply by date is clearly printed at the bottom of the card.", exampleTranslation: "Hãy đảm bảo hạn phản hồi được in rõ ràng ở cuối tấm thiệp." },
+
+        // UNIT 12: Business Communication
+        { unit: 12, word: "Social networking site", phonetic: "/ˌsəʊ.ʃəl ˈnet.wɜː.kɪŋ saɪt/", partOfSpeech: "Noun phrase", vietnamese: "Trang mạng xã hội", definition: "An online platform where users create profiles and connect with others.", example: "LinkedIn is a popular social networking site for professionals.", exampleTranslation: "LinkedIn là một trang mạng xã hội phổ biến dành cho giới chuyên môn." },
+        { unit: 12, word: "Get fired", phonetic: "/ɡet ˈfaɪəd/", partOfSpeech: "Verb phrase", vietnamese: "Bị sa thải", definition: "To be dismissed from one's job.", example: "Posting confidential company secrets online can cause an employee to get fired.", exampleTranslation: "Việc đăng tải bí mật bảo mật của công ty lên mạng có thể khiến nhân viên bị sa thải." },
+        { unit: 12, word: "Internet", phonetic: "/ˈɪn.tə.net/", partOfSpeech: "Noun", vietnamese: "Mạng Internet", definition: "The global computer network providing information and communication facilities.", example: "High-speed Internet is essential for modern business operations.", exampleTranslation: "Mạng Internet tốc độ cao là thiết yếu cho hoạt động kinh doanh hiện đại." },
+        { unit: 12, word: "Cell phone", phonetic: "/ˈsel ˌfəʊn/", partOfSpeech: "Noun phrase", vietnamese: "Điện thoại di động", definition: "A portable wireless telephone.", example: "Please switch your cell phone to silent mode during the seminar.", exampleTranslation: "Vui lòng chuyển điện thoại di động của bạn sang chế độ im lặng trong suốt buổi hội thảo." },
+        { unit: 12, word: "Video conferencing", phonetic: "/ˈvɪd.i.əʊ ˌkɒn.fər.ən.sɪŋ/", partOfSpeech: "Noun phrase", vietnamese: "Hội nghị truyền hình", definition: "A technology allowing people in different locations to hold face-to-face meetings online.", example: "Video conferencing saves the company thousands of dollars in travel costs.", exampleTranslation: "Hội nghị truyền hình giúp công ty tiết kiệm hàng nghìn đô la chi phí đi lại." },
+        { unit: 12, word: "Social media", phonetic: "/ˌsəʊ.ʃəl ˈmiː.di.ə/", partOfSpeech: "Noun phrase", vietnamese: "Truyền thông xã hội", definition: "Websites and applications that enable users to create and share content.", example: "Our brand awareness grew rapidly thanks to social media marketing.", exampleTranslation: "Nhận diện thương hiệu của chúng tôi tăng nhanh nhờ tiếp thị trên truyền thông xã hội." },
+        { unit: 12, word: "Function", phonetic: "/ˈfʌŋk.ʃən/", partOfSpeech: "Noun", vietnamese: "Buổi lễ / sự kiện", definition: "An official ceremony or formal social gathering.", example: "The hotel ballroom can host corporate functions for up to 300 guests.", exampleTranslation: "Phòng tiệc khách sạn có thể tổ chức các sự kiện doanh nghiệp lên tới 300 khách." },
+        { unit: 12, word: "Instant messaging", phonetic: "/ˌɪn.stənt ˈmes.ɪ.dʒɪŋ/", partOfSpeech: "Noun phrase", vietnamese: "Nhắn tin tức thời", definition: "Real-time text communication over the Internet.", example: "Colleagues use instant messaging for quick questions throughout the day.", exampleTranslation: "Các đồng nghiệp sử dụng nhắn tin tức thời cho các câu hỏi nhanh trong ngày." },
+        { unit: 12, word: "Voice mail", phonetic: "/ˈvɔɪs ˌmeɪl/", partOfSpeech: "Noun phrase", vietnamese: "Thư thoại", definition: "An electronic system that records spoken messages when a phone is unanswered.", example: "I left a message on her voice mail asking her to call me back.", exampleTranslation: "Tôi đã để lại lời nhắn trên thư thoại của cô ấy nhờ cô ấy gọi lại." },
+
+        // UNIT 13: Meetings
+        { unit: 13, word: "Call to order", phonetic: "/kɔːl tuː ˈɔː.dər/", partOfSpeech: "Phrase", vietnamese: "Chính thức khai mạc cuộc họp", definition: "To officially start a formal meeting and ask participants for attention.", example: "The chairperson rapped the gavel to call the meeting to order at 9 AM.", exampleTranslation: "Chủ tọa gõ búa để chính thức khai mạc cuộc họp vào lúc 9 giờ sáng." },
+        { unit: 13, word: "Adjourn", phonetic: "/əˈdʒɜːn/", partOfSpeech: "Verb", vietnamese: "Kết thúc / hoãn cuộc họp", definition: "To formally close or suspend a meeting until another time.", example: "With no further business to discuss, the chairperson adjourned the meeting.", exampleTranslation: "Không còn vấn đề nào khác để thảo luận, chủ tọa đã tuyên bố kết thúc cuộc họp." },
+        { unit: 13, word: "Attend", phonetic: "/əˈtend/", partOfSpeech: "Verb", vietnamese: "Tham dự", definition: "To be present at an event, meeting, or function.", example: "All department heads are required to attend the monthly review.", exampleTranslation: "Tất cả trưởng phòng đều được yêu cầu tham dự buổi đánh giá hằng tháng." },
+        { unit: 13, word: "Purpose", phonetic: "/ˈpɜː.pəs/", partOfSpeech: "Noun", vietnamese: "Mục đích", definition: "The reason for which something is done or created.", example: "The main purpose of today's meeting is to finalize the Q3 budget.", exampleTranslation: "Mục đích chính của cuộc họp hôm nay là chốt ngân sách Quý 3." },
+        { unit: 13, word: "Inform", phonetic: "/ɪnˈfɔːm/", partOfSpeech: "Verb", vietnamese: "Thông báo", definition: "To give someone facts or official information.", example: "Please inform all staff members about the change in meeting venue.", exampleTranslation: "Vui lòng thông báo cho tất cả nhân viên về sự thay đổi địa điểm họp." },
+        { unit: 13, word: "Commence", phonetic: "/kəˈmens/", partOfSpeech: "Verb", vietnamese: "Bắt đầu", definition: "To begin or start (formal).", example: "The annual shareholders' meeting will commence promptly at 10:00.", exampleTranslation: "Cuộc họp cổ đông thường niên sẽ bắt đầu đúng 10:00." },
+        { unit: 13, word: "Contribute", phonetic: "/kənˈtrɪb.juːt/", partOfSpeech: "Verb", vietnamese: "Đóng góp", definition: "To give ideas, suggestions, or help toward a discussion or goal.", example: "Everyone is encouraged to contribute ideas during the brainstorming session.", exampleTranslation: "Mọi người được khuyến khích đóng góp ý kiến trong buổi thảo luận tìm ý tưởng." },
+        { unit: 13, word: "Courteous", phonetic: "/ˈkɜː.ti.əs/", partOfSpeech: "Adjective", vietnamese: "Lịch sự", definition: "Polite and respectful toward other participants.", example: "Participants should remain courteous even when they disagree on a proposal.", exampleTranslation: "Những người tham dự nên giữ thái độ lịch sự ngay cả khi không đồng ý về một đề xuất." },
+        { unit: 13, word: "Interrupt", phonetic: "/ˌɪn.təˈrʌpt/", partOfSpeech: "Verb", vietnamese: "Ngắt lời", definition: "To stop someone from speaking by saying or doing something.", example: "It is impolite to interrupt a colleague while they are presenting.", exampleTranslation: "Thật bất lịch sự khi ngắt lời đồng nghiệp trong lúc họ đang thuyết trình." },
+        { unit: 13, word: "Chairperson", phonetic: "/ˈtʃeəˌpɜː.sən/", partOfSpeech: "Noun", vietnamese: "Chủ tọa cuộc họp", definition: "The person in charge of leading and controlling a meeting.", example: "The chairperson kept the discussion focused on the agenda items.", exampleTranslation: "Chủ tọa cuộc họp giữ cho cuộc thảo luận tập trung vào các mục trong chương trình nghị sự." },
+        { unit: 13, word: "Propose a motion", phonetic: "/prəˈpəʊz ə ˈməʊ.ʃən/", partOfSpeech: "Phrase", vietnamese: "Đề xuất kiến nghị", definition: "To formally suggest a plan or decision to be voted on in a meeting.", example: "Mr. Clark stood up to propose a motion to approve the new safety policy.", exampleTranslation: "Ông Clark đứng dậy để đề xuất kiến nghị thông qua chính sách an toàn mới." },
+        { unit: 13, word: "In advance", phonetic: "/ɪn ədˈvɑːns/", partOfSpeech: "Phrase", vietnamese: "Trước / từ trước", definition: "Before a particular time or event happens.", example: "Send the meeting agenda to all attendees at least two days in advance.", exampleTranslation: "Hãy gửi chương trình nghị sự cho tất cả người tham dự trước ít nhất hai ngày." },
+
+        // UNIT 14: Conference Equipment
+        { unit: 14, word: "Provide", phonetic: "/prəˈvaɪd/", partOfSpeech: "Verb", vietnamese: "Cung cấp", definition: "To supply or make something available for use.", example: "The conference center will provide bottled water and notepads.", exampleTranslation: "Trung tâm hội nghị sẽ cung cấp nước đóng chai và sổ tay." },
+        { unit: 14, word: "Deliver", phonetic: "/dɪˈlɪv.ər/", partOfSpeech: "Verb", vietnamese: "Giao hàng", definition: "To bring and hand over goods to the proper recipient or address.", example: "The rental company will deliver the audio equipment early tomorrow.", exampleTranslation: "Công ty cho thuê sẽ giao thiết bị âm thanh vào sáng sớm mai." },
+        { unit: 14, word: "Set up", phonetic: "/set ʌp/", partOfSpeech: "Phrasal verb", vietnamese: "Lắp đặt / chuẩn bị", definition: "To assemble, install, and prepare equipment for operation.", example: "Technicians arrived an hour early to set up the sound system.", exampleTranslation: "Các kỹ thuật viên đã đến sớm một giờ để lắp đặt hệ thống âm thanh." },
+        { unit: 14, word: "Equipment", phonetic: "/ɪˈkwɪp.mənt/", partOfSpeech: "Noun", vietnamese: "Thiết bị", definition: "The necessary items or machines for a particular purpose.", example: "Please test all audiovisual equipment before the guests arrive.", exampleTranslation: "Vui lòng kiểm tra tất cả thiết bị nghe nhìn trước khi khách đến." },
+        { unit: 14, word: "Flipchart", phonetic: "/ˈflɪp.tʃɑːt/", partOfSpeech: "Noun", vietnamese: "Bảng giấy lật", definition: "A large pad of paper mounted on a stand, used for presentations.", example: "She wrote the key action points on a flipchart during the workshop.", exampleTranslation: "Cô ấy đã viết các điểm hành động chính lên bảng giấy lật trong buổi hội thảo." },
+        { unit: 14, word: "Laptop", phonetic: "/ˈlæp.tɒp/", partOfSpeech: "Noun", vietnamese: "Máy tính xách tay", definition: "A portable personal computer suitable for use while traveling.", example: "Connect your laptop to the projector using the HDMI cable.", exampleTranslation: "Hãy kết nối máy tính xách tay của bạn với máy chiếu bằng cáp HDMI." },
+        { unit: 14, word: "Projector", phonetic: "/prəˈdʒek.tər/", partOfSpeech: "Noun", vietnamese: "Máy chiếu", definition: "A device that projects slides or computer images onto a screen.", example: "Dim the lights so everyone can see the projector image clearly.", exampleTranslation: "Hãy giảm bớt ánh đèn để mọi người có thể nhìn rõ hình ảnh từ máy chiếu." },
+        { unit: 14, word: "Screen", phonetic: "/skriːn/", partOfSpeech: "Noun", vietnamese: "Màn hình / màn chiếu", definition: "A flat white surface onto which images or films are projected.", example: "The projection screen can be lowered automatically at the push of a button.", exampleTranslation: "Màn chiếu có thể được hạ xuống tự động chỉ bằng một nút bấm." },
+        { unit: 14, word: "Microphone", phonetic: "/ˈmaɪ.krə.fəʊn/", partOfSpeech: "Noun", vietnamese: "Micro", definition: "An instrument for converting sound waves into electrical energy to amplify voice.", example: "Please speak directly into the microphone so the back row can hear you.", exampleTranslation: "Vui lòng nói trực tiếp vào micro để hàng ghế sau có thể nghe thấy bạn." },
+        { unit: 14, word: "Auditorium", phonetic: "/ˌɔː.dɪˈtɔː.ri.əm/", partOfSpeech: "Noun", vietnamese: "Hội trường", definition: "A large hall or room where an audience gathers for speeches or events.", example: "The main auditorium seats up to five hundred delegates.", exampleTranslation: "Hội trường chính có sức chứa lên tới năm trăm đại biểu." },
+        { unit: 14, word: "Portable", phonetic: "/ˈpɔː.tə.bəl/", partOfSpeech: "Adjective", vietnamese: "Có thể mang theo", definition: "Light and small enough to be easily carried or moved.", example: "We bought a portable projector for off-site client presentations.", exampleTranslation: "Chúng tôi đã mua một máy chiếu có thể mang theo cho các buổi thuyết trình tại văn phòng khách hàng." },
+        { unit: 14, word: "Deluxe", phonetic: "/dɪˈlʌks/", partOfSpeech: "Adjective", vietnamese: "Cao cấp", definition: "Of superior quality, comfort, and features.", example: "The hotel offers a deluxe conference package with full technical support.", exampleTranslation: "Khách sạn cung cấp gói hội nghị cao cấp với đầy đủ hỗ trợ kỹ thuật." },
+        { unit: 14, word: "Speakers", phonetic: "/ˈspiː.kərz/", partOfSpeech: "Noun (plural)", vietnamese: "Loa", definition: "Devices that convert electrical audio signals into audible sound.", example: "Check the volume on the speakers before playing the promotional video.", exampleTranslation: "Hãy kiểm tra âm lượng trên loa trước khi phát video quảng bá." },
+
+        // UNIT 15: Company Activities
+        { unit: 15, word: "Founding", phonetic: "/ˈfaʊn.dɪŋ/", partOfSpeech: "Noun", vietnamese: "Sự thành lập", definition: "The act of establishing an institution or business organization.", example: "Since its founding in 1998, the firm has grown into a market leader.", exampleTranslation: "Kể từ khi thành lập vào năm 1998, công ty đã phát triển thành đơn vị dẫn đầu thị trường." },
+        { unit: 15, word: "Set up", phonetic: "/set ʌp/", partOfSpeech: "Phrasal verb", vietnamese: "Thành lập", definition: "To start or establish a new business, organization, or branch.", example: "The brothers set up their own logistics company ten years ago.", exampleTranslation: "Hai anh em đã thành lập công ty hậu cần của riêng họ cách đây mười năm." },
+        { unit: 15, word: "Import", phonetic: "/ɪmˈpɔːt/", partOfSpeech: "Verb / Noun", vietnamese: "Nhập khẩu", definition: "To bring goods or services into a country from abroad for sale.", example: "We import high-grade coffee beans from South America.", exampleTranslation: "Chúng tôi nhập khẩu hạt cà phê chất lượng cao từ Nam Mỹ." },
+        { unit: 15, word: "Manufacture", phonetic: "/ˌmæn.jəˈfæk.tʃər/", partOfSpeech: "Verb", vietnamese: "Sản xuất", definition: "To make goods on a large scale using machinery.", example: "Their factory manufactures electronic components for export.", exampleTranslation: "Nhà máy của họ sản xuất các linh kiện điện tử để xuất khẩu." },
+        { unit: 15, word: "Expand", phonetic: "/ɪkˈspænd/", partOfSpeech: "Verb", vietnamese: "Mở rộng", definition: "To become or make larger in size, scope, or operations.", example: "The company plans to expand into three new Asian markets next year.", exampleTranslation: "Công ty dự định mở rộng sang ba thị trường châu Á mới vào năm tới." },
+        { unit: 15, word: "Relocate", phonetic: "/ˌriː.ləʊˈkeɪt/", partOfSpeech: "Verb", vietnamese: "Di dời", definition: "To move to a new place and establish one's home or business there.", example: "Our headquarters will relocate to the downtown financial district.", exampleTranslation: "Trụ sở chính của chúng tôi sẽ di dời đến khu tài chính trung tâm thành phố." },
+        { unit: 15, word: "Premises", phonetic: "/ˈprem.ɪ.sɪz/", partOfSpeech: "Noun (plural)", vietnamese: "Cơ sở / mặt bằng", definition: "A house or building, together with its land, occupied by a business.", example: "Our current office premises are too small for our growing staff.", exampleTranslation: "Mặt bằng văn phòng hiện tại của chúng tôi quá nhỏ so với đội ngũ nhân viên đang tăng lên." },
+        { unit: 15, word: "Closure", phonetic: "/ˈkləʊ.ʒər/", partOfSpeech: "Noun", vietnamese: "Sự đóng cửa", definition: "The permanent or temporary shutting down of a factory, shop, or business.", example: "Falling demand led to the closure of two regional branches.", exampleTranslation: "Nhu cầu sụt giảm đã dẫn đến sự đóng cửa của hai chi nhánh khu vực." },
+        { unit: 15, word: "Compete", phonetic: "/kəmˈpiːt/", partOfSpeech: "Verb", vietnamese: "Cạnh tranh", definition: "To strive to gain or win something by defeating or establishing superiority over rivals.", example: "Small businesses must innovate to compete with global corporations.", exampleTranslation: "Các doanh nghiệp nhỏ phải đổi mới để cạnh tranh với các tập đoàn toàn cầu." },
+        { unit: 15, word: "Maintain a foothold", phonetic: "/meɪnˈteɪn ə ˈfʊt.həʊld/", partOfSpeech: "Phrase", vietnamese: "Duy trì vị thế", definition: "To keep a secure initial position in a market from which further progress can be made.", example: "Despite tough competition, we managed to maintain a foothold in Europe.", exampleTranslation: "Bất chấp sự cạnh tranh gay gắt, chúng tôi vẫn duy trì được vị thế ở châu Âu." },
+        { unit: 15, word: "Diversify", phonetic: "/daɪˈvɜː.sɪ.faɪ/", partOfSpeech: "Verb", vietnamese: "Đa dạng hóa", definition: "To vary or expand a company's range of products or field of operations.", example: "The firm decided to diversify its product line into eco-friendly packaging.", exampleTranslation: "Công ty quyết định đa dạng hóa dòng sản phẩm sang bao bì thân thiện với môi trường." },
+        { unit: 15, word: "Cut back", phonetic: "/kʌt bæk/", partOfSpeech: "Phrasal verb", vietnamese: "Cắt giảm", definition: "To reduce spending, production, or staff.", example: "During the recession, many firms had to cut back on travel expenses.", exampleTranslation: "Trong thời kỳ suy thoái, nhiều công ty đã phải cắt giảm chi phí đi lại." },
+        { unit: 15, word: "Seek out", phonetic: "/siːk aʊt/", partOfSpeech: "Phrasal verb", vietnamese: "Tìm kiếm", definition: "To look for and find someone or something.", example: "Our sales team actively seeks out new distribution partners.", exampleTranslation: "Đội ngũ kinh doanh của chúng tôi tích cực tìm kiếm các đối tác phân phối mới." },
+        { unit: 15, word: "Go from strength to strength", phonetic: "/ɡəʊ frɒm streŋθ tə streŋθ/", partOfSpeech: "Idiomatic phrase", vietnamese: "Ngày càng phát triển mạnh mẽ", definition: "To become progressively more successful.", example: "Under new leadership, the company has gone from strength to strength.", exampleTranslation: "Dưới sự lãnh đạo mới, công ty đã ngày càng phát triển mạnh mẽ." },
+
+        // UNIT 16: Administrative Assistant
+        { unit: 16, word: "K", phonetic: "/keɪ/", partOfSpeech: "Abbreviation", vietnamese: "Nghìn", definition: "Short for thousand, commonly used when stating annual salaries (e.g., $45K).", example: "The starting salary for this administrative role is $38K per year.", exampleTranslation: "Mức lương khởi điểm cho vị trí hành chính này là 38 nghìn đô la mỗi năm." },
+        { unit: 16, word: "p.a. (per annum)", phonetic: "/ˌpɜː ˈæn.əm/", partOfSpeech: "Abbreviation", vietnamese: "Hằng năm", definition: "For each year; annually (often used in job advertisements for salary).", example: "We offer a competitive salary package of £32,000 p.a.", exampleTranslation: "Chúng tôi đưa ra mức lương cạnh tranh là 32.000 bảng Anh hằng năm." },
+        { unit: 16, word: "Approx. (approximately)", phonetic: "/əˈprɒk.sɪ.mət.li/", partOfSpeech: "Abbreviation / Adverb", vietnamese: "Xấp xỉ", definition: "Used to show that a number or amount is not exact; roughly.", example: "The company employs approx. 250 people across three offices.", exampleTranslation: "Công ty tuyển dụng xấp xỉ 250 nhân viên tại ba văn phòng." },
+        { unit: 16, word: "Essential", phonetic: "/ɪˈsen.ʃəl/", partOfSpeech: "Adjective", vietnamese: "Cần thiết", definition: "Absolutely necessary; extremely important.", example: "Fluency in English and strong typing skills are essential for this post.", exampleTranslation: "Thông thạo tiếng Anh và kỹ năng đánh máy tốt là điều cần thiết cho vị trí này." },
+        { unit: 16, word: "w.p.m. (words per minute)", phonetic: "/ˌwɜːdz pə ˈmɪn.ɪt/", partOfSpeech: "Abbreviation", vietnamese: "Số từ mỗi phút", definition: "A measure of typing or reading speed.", example: "Candidates must have a minimum typing speed of 65 w.p.m.", exampleTranslation: "Ứng viên phải có tốc độ đánh máy tối thiểu là 65 từ mỗi phút." },
+        { unit: 16, word: "IT (Information Technology)", phonetic: "/ˌaɪˈtiː/", partOfSpeech: "Abbreviation / Noun", vietnamese: "Công nghệ thông tin", definition: "The study or use of computers and telecommunications for storing and sending information.", example: "Strong IT skills, including spreadsheets and presentations, are required.", exampleTranslation: "Yêu cầu có kỹ năng công nghệ thông tin vững vàng, bao gồm bảng tính và thuyết trình." },
+        { unit: 16, word: "esp. (especially)", phonetic: "/ɪˈspeʃ.əl.i/", partOfSpeech: "Abbreviation / Adverb", vietnamese: "Đặc biệt là", definition: "To a great extent; particularly.", example: "Prior office experience is preferred, esp. in a legal or financial firm.", exampleTranslation: "Ưu tiên có kinh nghiệm văn phòng trước đây, đặc biệt là tại công ty luật hoặc tài chính." },
+        { unit: 16, word: "Desirable", phonetic: "/dɪˈzaɪə.rə.bəl/", partOfSpeech: "Adjective", vietnamese: "Đáng mong muốn", definition: "Wanted or wished for as being an attractive advantage, though not strictly essential.", example: "Knowledge of a second foreign language is desirable for this role.", exampleTranslation: "Biết thêm một ngoại ngữ thứ hai là điểm đáng mong muốn cho vị trí này." },
+        { unit: 16, word: "Yrs (years)", phonetic: "/jɪəz/", partOfSpeech: "Abbreviation / Noun", vietnamese: "Năm", definition: "Written abbreviation for years, used in job ads to specify required experience.", example: "Minimum 3 yrs administrative experience required.", exampleTranslation: "Yêu cầu tối thiểu 3 năm kinh nghiệm hành chính." },
+        { unit: 16, word: "Exp. (experience)", phonetic: "/ɪkˈspɪə.ri.əns/", partOfSpeech: "Abbreviation / Noun", vietnamese: "Kinh nghiệm", definition: "Written abbreviation for practical work experience.", example: "Previous exp. managing executive diaries is a strong advantage.", exampleTranslation: "Kinh nghiệm trước đây về quản lý lịch trình cho lãnh đạo là một lợi thế lớn." },
+        { unit: 16, word: "Attention to detail", phonetic: "/əˈten.ʃən tə ˈdiː.teɪl/", partOfSpeech: "Noun phrase", vietnamese: "Chú ý đến từng chi tiết", definition: "The ability to achieve thoroughness and accuracy when accomplishing a task.", example: "Proofreading contracts requires high accuracy and attention to detail.", exampleTranslation: "Việc hiệu đính hợp đồng đòi hỏi độ chính xác cao và sự chú ý đến từng chi tiết." },
+        { unit: 16, word: "Initiative", phonetic: "/ɪˈnɪʃ.ə.tɪv/", partOfSpeech: "Noun", vietnamese: "Tính chủ động", definition: "The ability to assess and initiate things independently without being told.", example: "We value employees who show initiative and solve problems proactively.", exampleTranslation: "Chúng tôi đánh giá cao những nhân viên thể hiện tính chủ động và giải quyết vấn đề tích cực." },
+        { unit: 16, word: "Beneficial", phonetic: "/ˌben.ɪˈfɪʃ.əl/", partOfSpeech: "Adjective", vietnamese: "Có lợi", definition: "Favorable or advantageous; resulting in good.", example: "Familiarity with accounting software would be highly beneficial.", exampleTranslation: "Việc quen thuộc với phần mềm kế toán sẽ rất có lợi." },
+        { unit: 16, word: "Cover letter", phonetic: "/ˈkʌv.ər ˌlet.ər/", partOfSpeech: "Noun phrase", vietnamese: "Thư xin việc", definition: "An introductory letter attached to a CV when applying for a job.", example: "Please send your CV and cover letter to hr@company.com.", exampleTranslation: "Vui lòng gửi CV và thư xin việc của bạn tới địa chỉ hr@company.com." }
+    ];
+
+    // Assign unique IDs to every vocabulary entry
+    const VOCABULARY = RAW_VOCABULARY.map((item, idx) => ({
+        ...item,
+        id: `u${item.unit}_w${idx}`
+    }));
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'office_english_duo_state_v1';
+
+    const DEFAULT_STATE = {
+        xp: 0,
+        hearts: 5,
+        maxHearts: 5,
+        streak: 0,
+        lastStudyDate: null,
+        dailyGoal: 10,
+        todayLearnedCount: 0,
+        todayDate: new Date().toISOString().split('T')[0],
+        learnedIds: [],      // Words interacted with
+        masteredIds: [],     // Words user marked "I Know This Word" or answered well
+        reviewIds: [],       // Words marked "Need More Practice"
+        mistakeIds: [],      // Words answered incorrectly in quizzes
+        bookmarkedIds: [],   // Starred words
+        completedUnits: [],  // Unit IDs completed
+        correctAnswers: 0,
+        wrongAnswers: 0,
+        lastActiveUnit: 1,
+        speechRate: 1.0
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return { ...DEFAULT_STATE };
+            const parsed = JSON.parse(saved);
+            const today = new Date().toISOString().split('T')[0];
+
+            // Reset daily count if new day
+            if (parsed.todayDate !== today) {
+                parsed.todayDate = today;
+                parsed.todayLearnedCount = 0;
+            }
+
+            // Check streak continuity
+            if (parsed.lastStudyDate) {
+                const last = new Date(parsed.lastStudyDate);
+                const now = new Date(today);
+                const diffDays = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+                if (diffDays > 1) {
+                    parsed.streak = 0;
+                }
+            }
+
+            return { ...DEFAULT_STATE, ...parsed };
+        } catch (e) {
+            console.error("Failed to load state:", e);
+            return { ...DEFAULT_STATE };
+        }
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            updateTopBar();
+        } catch (e) {
+            console.error("Failed to save state:", e);
+        }
+    }
+
+    function recordStudyActivity(wordId = null) {
+        const today = new Date().toISOString().split('T')[0];
+        if (appState.lastStudyDate !== today) {
+            if (appState.lastStudyDate) {
+                const last = new Date(appState.lastStudyDate);
+                const now = new Date(today);
+                const diffDays = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+                appState.streak = (diffDays === 1) ? appState.streak + 1 : 1;
+            } else {
+                appState.streak = 1;
+            }
+            appState.lastStudyDate = today;
+        }
+
+        if (wordId) {
+            if (!appState.learnedIds.includes(wordId)) {
+                appState.learnedIds.push(wordId);
+                appState.todayLearnedCount++;
+            }
+        }
+        saveState();
+    }
+
+    function addXP(amount, reason = "") {
+        appState.xp += amount;
+        saveState();
+        showToast(`+${amount} XP ${reason ? '• ' + reason : ''}`, 'xp');
+    }
+
+    function loseHeart() {
+        if (appState.hearts > 0) {
+            appState.hearts--;
+            saveState();
+        }
+    }
+
+    function getLevel() {
+        return Math.floor(appState.xp / 150) + 1;
+    }
+
+    // =========================================================================
+    // 3. WEB SPEECH API (UK ENGLISH PRIORITY)
+    // =========================================================================
+    let selectedVoice = null;
+
+    function initSpeech() {
+        if (!('speechSynthesis' in window)) {
+            const statusEl = document.getElementById('voice-status');
+            if (statusEl) statusEl.textContent = "Trình duyệt không hỗ trợ phát âm";
+            return;
+        }
+
+        const loadVoices = () => {
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            // Priority 1: en-GB (UK English)
+            selectedVoice = voices.find(v => v.lang === 'en-GB' && v.name.includes('Google'))
+                         || voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB')
+                         || voices.find(v => v.lang.startsWith('en-'))
+                         || voices.find(v => v.lang.startsWith('en'));
+
+            const statusEl = document.getElementById('voice-status');
+            if (statusEl) {
+                statusEl.textContent = selectedVoice
+                    ? `${selectedVoice.name} (${selectedVoice.lang})`
+                    : "Giọng tiếng Anh mặc định";
+            }
+        };
+
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+            showToast("Trình duyệt không hỗ trợ âm thanh.", "error");
+            return;
+        }
+        window.speechSynthesis.cancel();
+        // Clean abbreviations for smoother speech
+        const cleanText = text
+            .replace(/p\.a\./gi, "per annum")
+            .replace(/Approx\./gi, "approximately")
+            .replace(/w\.p\.m\./gi, "words per minute")
+            .replace(/esp\./gi, "especially");
+
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        if (selectedVoice) utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice ? selectedVoice.lang : 'en-GB';
+        utterance.rate = appState.speechRate || 1.0;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function setSpeechRate(rate) {
+        appState.speechRate = rate;
+        saveState();
+        [0.75, 1.0, 1.2].forEach(r => {
+            const btn = document.getElementById(`rate-${r}`);
+            if (btn) {
+                btn.className = (r === rate)
+                    ? "px-2.5 py-1 rounded-lg font-bold bg-[#1CB0F6] text-white"
+                    : "px-2.5 py-1 rounded-lg font-bold bg-white border border-blue-200 text-gray-700";
+            }
+        });
+        speakText("Hello, let's practice Office English.");
+    }
+
+    function toggleAudioPanel() {
+        const panel = document.getElementById('audio-settings-panel');
+        panel.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS, MODALS & TOASTS
+    // =========================================================================
+    function updateTopBar() {
+        document.getElementById('nav-streak').textContent = appState.streak;
+        document.getElementById('nav-xp').textContent = `${appState.xp} XP`;
+        document.getElementById('nav-level').textContent = `Lv.${getLevel()}`;
+        document.getElementById('nav-hearts').textContent = appState.hearts;
+    }
+
+    function showToast(msg, type = 'info') {
+        const box = document.getElementById('toast-box');
+        const el = document.createElement('div');
+        const colors = {
+            xp: 'bg-yellow-400 text-yellow-950 border-yellow-500',
+            success: 'bg-[#58CC02] text-white border-[#46A302]',
+            error: 'bg-[#FF4B4B] text-white border-[#EA2B2B]',
+            info: 'bg-[#1CB0F6] text-white border-[#1899D6]'
+        };
+        el.className = `${colors[type] || colors.info} px-4 py-2 rounded-2xl font-extrabold text-sm shadow-lg border-b-4 animate-pop`;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 0.3s';
+            setTimeout(() => el.remove(), 300);
+        }, 2000);
+    }
+
+    function openModal(html) {
+        const modal = document.getElementById('custom-modal');
+        document.getElementById('modal-content').innerHTML = html;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('custom-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function openHeartModal() {
+        openModal(`
+            <div class="text-center">
+                <div class="w-16 h-16 bg-red-100 text-[#FF4B4B] rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3 class="text-xl font-black text-gray-800 mb-1">Trái Tim Của Bạn: ${appState.hearts}/${appState.maxHearts}</h3>
+                <p class="text-sm text-gray-500 mb-5">Mỗi lần trả lời sai trong bài kiểm tra sẽ mất 1 trái tim. Luyện tập lại các từ đã học để phục hồi đầy trái tim!</p>
+                <div class="flex flex-col gap-2.5">
+                    ${appState.hearts < appState.maxHearts ? `
+                        <button onclick="closeModal(); startHeartRecovery();" class="btn-duo btn-red py-3 w-full text-sm">
+                            <i class="fa-solid fa-heart-pulse mr-1"></i> Luyện tập để hồi phục Tim
+                        </button>
+                    ` : `
+                        <div class="p-3 bg-green-50 text-green-700 font-bold rounded-xl text-sm">Bạn đang có đầy đủ trái tim!</div>
+                    `}
+                    <button onclick="closeModal()" class="btn-duo btn-white py-2.5 w-full text-sm">Đóng</button>
+                </div>
+            </div>
+        `);
+    }
+
+    function getOwlSVG(mood = 'happy') {
+        return `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto owl-float">
+            <circle cx="60" cy="65" r="42" fill="#58CC02"/>
+            <ellipse cx="60" cy="75" rx="28" ry="26" fill="#89E219"/>
+            <!-- Ears/Tufts -->
+            <polygon points="26,35 38,22 46,36" fill="#46A302"/>
+            <polygon points="94,35 82,22 74,36" fill="#46A302"/>
+            <!-- Eyes -->
+            <circle cx="44" cy="54" r="14" fill="white"/>
+            <circle cx="76" cy="54" r="14" fill="white"/>
+            <circle cx="46" cy="54" r="6" fill="#2B2B2B"/>
+            <circle cx="74" cy="54" r="6" fill="#2B2B2B"/>
+            <circle cx="48" cy="52" r="2" fill="white"/>
+            <circle cx="76" cy="52" r="2" fill="white"/>
+            <!-- Beak -->
+            <polygon points="54,62 66,62 60,72" fill="#FFC800"/>
+            <!-- Wings -->
+            <ellipse cx="20" cy="70" rx="8" ry="18" transform="rotate(-15 20 70)" fill="#46A302"/>
+            <ellipse cx="100" cy="70" rx="8" ry="18" transform="rotate(15 100 70)" fill="#46A302"/>
+            <!-- Feet -->
+            <rect x="44" y="103" width="10" height="6" rx="3" fill="#FF9600"/>
+            <rect x="66" y="103" width="10" height="6" rx="3" fill="#FF9600"/>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & ROUTER
+    // =========================================================================
+    let currentView = 'home';
+    let sessionState = null;
+
+    function navigateTo(view, params = {}) {
+        // Remove flashcard keyboard listener when leaving flashcard mode
+        window.removeEventListener('keydown', handleFlashcardKeydown);
+        currentView = view;
+
+        // Update bottom nav active state
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.className = "nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl font-extrabold text-xs text-gray-500 hover:bg-gray-50";
+        });
+        const tabMap = {
+            'home': 'tab-home',
+            'unit-detail': 'tab-home',
+            'flashcards': 'tab-home',
+            'practice-hub': 'tab-practice',
+            'quiz': 'tab-practice',
+            'matching': 'tab-practice',
+            'spelling': 'tab-practice',
+            'vocabulary': 'tab-vocab',
+            'stats': 'tab-stats'
+        };
+        const activeTab = document.getElementById(tabMap[view]);
+        if (activeTab) {
+            activeTab.className = "nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl font-extrabold text-xs text-[#58CC02] bg-green-50";
+        }
+
+        const container = document.getElementById('app-container');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        switch (view) {
+            case 'home':
+                renderHome(container);
+                break;
+            case 'unit-detail':
+                renderUnitDetail(container, params.unitId);
+                break;
+            case 'flashcards':
+                renderFlashcards(container, params.unitId, params.filter || 'all');
+                break;
+            case 'practice-hub':
+                renderPracticeHub(container);
+                break;
+            case 'quiz':
+                renderQuiz(container, params.mode, params.unitId);
+                break;
+            case 'matching':
+                renderMatchingGame(container, params.unitId, params.timed);
+                break;
+            case 'spelling':
+                renderSpellingChallenge(container, params.unitId);
+                break;
+            case 'vocabulary':
+                renderVocabularyBrowser(container);
+                break;
+            case 'stats':
+                renderStatistics(container);
+                break;
+        }
+    }
+
+    // =========================================================================
+    // 6. VIEW 1: HOME – LEARNING DASHBOARD & PATH
+    // =========================================================================
+    function getUnitProgress(unitId) {
+        const unitWords = VOCABULARY.filter(w => w.unit === unitId);
+        const total = unitWords.length;
+        const mastered = unitWords.filter(w => appState.masteredIds.includes(w.id)).length;
+        const learned = unitWords.filter(w => appState.learnedIds.includes(w.id)).length;
+        const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+        let status = 'Not Started';
+        if (percent === 100 || appState.completedUnits.includes(unitId)) {
+            status = 'Completed';
+        } else if (learned > 0 || mastered > 0) {
+            status = 'In Progress';
+        }
+        return { total, mastered, learned, percent, status };
+    }
+
+    function renderHome(container) {
+        const totalWords = VOCABULARY.length;
+        const totalLearned = appState.learnedIds.length;
+        const totalMastered = appState.masteredIds.length;
+        const totalReview = appState.reviewIds.length;
+        const overallPercent = Math.round((totalMastered / totalWords) * 100);
+        const dailyPercent = Math.min(100, Math.round((appState.todayLearnedCount / appState.dailyGoal) * 100));
+
+        container.innerHTML = `
+            <div class="space-y-6 animate-pop">
+                <!-- Top Summary & Daily Goal Banner -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Overall Progress Card -->
+                    <div class="md:col-span-2 bg-white rounded-3xl p-5 border-2 border-gray-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block bg-green-100 text-[#46A302] text-xs font-black px-3 py-1 rounded-full uppercase mb-1">16 Units • ${totalWords} Từ vựng</span>
+                                <h2 class="text-xl sm:text-2xl font-black text-gray-800">Tiến Trình Chinh Phục</h2>
+                                <p class="text-sm text-gray-500">Đã thuộc <b>${totalMastered}/${totalWords}</b> từ • Cần ôn tập: <b class="text-orange-500">${totalReview}</b> từ</p>
+                            </div>
+                            <button onclick="navigateTo('unit-detail', { unitId: appState.lastActiveUnit || 1 })" class="btn-duo btn-green px-4 py-2.5 text-xs sm:text-sm shrink-0">
+                                <i class="fa-solid fa-play mr-1"></i> Tiếp tục Unit ${appState.lastActiveUnit || 1}
+                            </button>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs font-extrabold text-gray-500 mb-1.5">
+                                <span>HOÀN THÀNH TỔNG THỂ</span>
+                                <span class="text-[#58CC02]">${overallPercent}%</span>
+                            </div>
+                            <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-[#58CC02] rounded-full transition-all duration-500" style="width: ${overallPercent}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Goal Card -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-gray-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#1CB0F6] flex items-center justify-center">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-gray-800 text-sm">Mục Tiêu Hôm Nay</h3>
+                                    <p class="text-xs text-gray-500 font-bold">${appState.todayLearnedCount} / ${appState.dailyGoal} từ</p>
+                                </div>
+                            </div>
+                            <select onchange="changeDailyGoal(this.value)" class="text-xs font-extrabold bg-gray-100 border border-gray-200 rounded-xl px-2 py-1.5 text-gray-700 cursor-pointer">
+                                ${[5, 10, 15, 20].map(g => `<option value="${g}" ${appState.dailyGoal === g ? 'selected' : ''}>${g} từ/ngày</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="w-full h-3.5 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-[#1CB0F6] rounded-full transition-all duration-500" style="width: ${dailyPercent}%"></div>
+                            </div>
+                            <p class="text-[11px] font-bold text-gray-400 mt-1.5 text-right">
+                                ${dailyPercent >= 100 ? '🎉 Đã đạt mục tiêu hôm nay!' : `Còn ${appState.dailyGoal - appState.todayLearnedCount} từ nữa`}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Row -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-gray-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-green-100 text-[#58CC02] flex items-center justify-center text-lg"><i class="fa-solid fa-check-double"></i></div>
+                        <div>
+                            <div class="text-lg font-black text-gray-800">${totalMastered}</div>
+                            <div class="text-xs font-bold text-gray-400">Đã thuộc</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-gray-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-[#1CB0F6] flex items-center justify-center text-lg"><i class="fa-solid fa-book"></i></div>
+                        <div>
+                            <div class="text-lg font-black text-gray-800">${totalLearned}</div>
+                            <div class="text-xs font-bold text-gray-400">Đã học</div>
+                        </div>
+                    </div>
+                    <div onclick="navigateTo('practice-hub')" class="bg-white p-3.5 rounded-2xl border-2 border-gray-200 flex items-center gap-3 cursor-pointer hover:border-orange-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-500 flex items-center justify-center text-lg"><i class="fa-solid fa-rotate"></i></div>
+                        <div>
+                            <div class="text-lg font-black text-orange-500">${totalReview}</div>
+                            <div class="text-xs font-bold text-gray-400">Cần ôn tập</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-gray-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <div class="text-lg font-black text-gray-800">${appState.completedUnits.length}/16</div>
+                            <div class="text-xs font-bold text-gray-400">Units xong</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DUOLINGO-STYLE LEARNING PATH -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-gray-200">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-black text-gray-800">Lộ Trình Học Tập (Units 1–16)</h3>
+                        <p class="text-sm text-gray-500">Chọn một Unit để học Flashcards hoặc làm bài luyện tập</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                        ${UNITS_META.map(u => {
+                            const prog = getUnitProgress(u.id);
+                            const badgeStyle = prog.status === 'Completed'
+                                ? 'bg-green-100 text-[#46A302] border-green-300'
+                                : prog.status === 'In Progress'
+                                ? 'bg-blue-100 text-[#1899D6] border-blue-300'
+                                : 'bg-gray-100 text-gray-500 border-gray-200';
+                            const statusLabel = prog.status === 'Completed' ? 'Completed' : prog.status === 'In Progress' ? 'In Progress' : 'Not Started';
+
+                            return `
+                            <div onclick="navigateTo('unit-detail', { unitId: ${u.id} })"
+                                 class="group bg-white hover:bg-gray-50 rounded-2xl p-4 border-2 border-gray-200 hover:border-[#58CC02] shadow-[0_4px_0_#E5E5E5] hover:shadow-[0_4px_0_#58CC02] transition cursor-pointer flex items-center gap-4">
+                                <!-- Unit Circle Node -->
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-white shrink-0 shadow-inner relative"
+                                     style="background-color: ${prog.status === 'Completed' ? '#58CC02' : u.color}">
+                                    <i class="fa-solid ${u.icon} text-xl sm:text-2xl"></i>
+                                    <span class="text-[10px] font-black uppercase mt-0.5">U${u.id}</span>
+                                    ${prog.status === 'Completed' ? `<div class="absolute -top-1.5 -right-1.5 w-6 h-6 bg-yellow-400 text-yellow-950 rounded-full flex items-center justify-center text-xs border-2 border-white"><i class="fa-solid fa-crown"></i></div>` : ''}
+                                </div>
+
+                                <!-- Info -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                                        <span class="text-xs font-black text-gray-400 uppercase">Unit ${u.id} • ${prog.total} từ</span>
+                                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${badgeStyle}">${statusLabel}</span>
+                                    </div>
+                                    <h4 class="font-black text-gray-800 text-base truncate group-hover:text-[#58CC02] transition">${u.title}</h4>
+                                    <p class="text-xs font-semibold text-gray-500 truncate mb-2">${u.viTitle}</p>
+
+                                    <!-- Progress Bar -->
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 h-2.5 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-[#58CC02] rounded-full transition-all" style="width: ${prog.percent}%"></div>
+                                        </div>
+                                        <span class="text-xs font-black text-gray-600 w-9 text-right">${prog.percent}%</span>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function changeDailyGoal(val) {
+        appState.dailyGoal = parseInt(val, 10);
+        saveState();
+        renderHome(document.getElementById('app-container'));
+        showToast(`Đã đặt mục tiêu ${appState.dailyGoal} từ/ngày`, 'info');
+    }
+
+    // =========================================================================
+    // 7. VIEW 2: UNIT DETAIL & MODE SELECTOR
+    // =========================================================================
+    function renderUnitDetail(container, unitId) {
+        appState.lastActiveUnit = unitId;
+        saveState();
+
+        const unit = UNITS_META.find(u => u.id === unitId);
+        const words = VOCABULARY.filter(w => w.unit === unitId);
+        const prog = getUnitProgress(unitId);
+
+        container.innerHTML = `
+            <div class="space-y-6 animate-pop">
+                <!-- Header Nav -->
+                <div class="flex items-center justify-between">
+                    <button onclick="navigateTo('home')" class="btn-duo btn-white px-4 py-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Trang chủ
+                    </button>
+                    <div class="flex items-center gap-2">
+                        ${unitId > 1 ? `<button onclick="navigateTo('unit-detail', { unitId: ${unitId - 1} })" class="btn-duo btn-white px-3 py-2 text-xs"><i class="fa-solid fa-chevron-left"></i> Unit ${unitId - 1}</button>` : ''}
+                        ${unitId < 16 ? `<button onclick="navigateTo('unit-detail', { unitId: ${unitId + 1} })" class="btn-duo btn-white px-3 py-2 text-xs">Unit ${unitId + 1} <i class="fa-solid fa-chevron-right"></i></button>` : ''}
+                    </div>
+                </div>
+
+                <!-- Unit Banner -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-gray-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-3xl shrink-0" style="background-color: ${unit.color}">
+                                <i class="fa-solid ${unit.icon}"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-black uppercase text-gray-400">Unit ${unit.id} of 16</span>
+                                <h2 class="text-2xl font-black text-gray-800">${unit.title}</h2>
+                                <p class="text-sm font-bold text-gray-500">${unit.viTitle} • ${words.length} từ vựng</p>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <div class="text-2xl font-black text-[#58CC02]">${prog.percent}%</div>
+                            <div class="text-xs font-bold text-gray-400">Đã thuộc ${prog.mastered}/${prog.total} từ</div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Modes Grid for this Unit -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6 pt-6 border-t-2 border-gray-100">
+                        <button onclick="navigateTo('flashcards', { unitId: ${unitId} })" class="btn-duo btn-green p-4 text-left flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl"><i class="fa-solid fa-clone"></i></div>
+                            <div>
+                                <div class="text-sm font-black">Mode A: Flashcards</div>
+                                <div class="text-[11px] font-semibold opacity-90 normal-case">Học thẻ lật & phát âm</div>
+                            </div>
+                        </button>
+
+                        <button onclick="navigateTo('quiz', { mode: 'mc', unitId: ${unitId} })" class="btn-duo btn-blue p-4 text-left flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl"><i class="fa-solid fa-list-check"></i></div>
+                            <div>
+                                <div class="text-sm font-black">Mode B: Trắc nghiệm</div>
+                                <div class="text-[11px] font-semibold opacity-90 normal-case">Chọn nghĩa tiếng Việt</div>
+                            </div>
+                        </button>
+
+                        <button onclick="navigateTo('quiz', { mode: 'guess', unitId: ${unitId} })" class="btn-duo btn-yellow p-4 text-left flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-black/10 flex items-center justify-center text-xl"><i class="fa-solid fa-lightbulb"></i></div>
+                            <div>
+                                <div class="text-sm font-black">Mode C: Đoán từ</div>
+                                <div class="text-[11px] font-semibold opacity-80 normal-case">Đọc định nghĩa tiếng Anh</div>
+                            </div>
+                        </button>
+
+                        <button onclick="navigateTo('matching', { unitId: ${unitId}, timed: false })" class="btn-duo btn-white p-4 text-left flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl"><i class="fa-solid fa-puzzle-piece"></i></div>
+                            <div>
+                                <div class="text-sm font-black text-gray-800">Mode D: Ghép cặp</div>
+                                <div class="text-[11px] font-semibold text-gray-500 normal-case">Nối Anh – Việt</div>
+                            </div>
+                        </button>
+
+                        <button onclick="navigateTo('spelling', { unitId: ${unitId} })" class="btn-duo btn-white p-4 text-left flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-500 flex items-center justify-center text-xl"><i class="fa-solid fa-keyboard"></i></div>
+                            <div>
+                                <div class="text-sm font-black text-gray-800">Mode E: Chính tả</div>
+                                <div class="text-[11px] font-semibold text-gray-500 normal-case">Gõ từ tiếng Anh chuẩn</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Word List Preview in this Unit -->
+                <div class="bg-white rounded-3xl p-5 border-2 border-gray-200">
+                    <h3 class="font-black text-gray-800 text-lg mb-4">Danh sách từ vựng Unit ${unit.id} (${words.length} từ)</h3>
+                    <div class="divide-y divide-gray-100">
+                        ${words.map(w => {
+                            const isMastered = appState.masteredIds.includes(w.id);
+                            const isReview = appState.reviewIds.includes(w.id);
+                            const isBookmarked = appState.bookmarkedIds.includes(w.id);
+                            return `
+                            <div class="py-3 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <button onclick="speakText('${w.word.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-blue-50 text-[#1CB0F6] hover:bg-[#1CB0F6] hover:text-white flex items-center justify-center shrink-0 transition">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="font-black text-gray-800 text-base">${w.word}</span>
+                                            <span class="text-xs font-semibold text-gray-400">${w.phonetic || 'Chưa có phiên âm'}</span>
+                                            ${isMastered ? '<span class="text-[10px] font-black bg-green-100 text-[#46A302] px-2 py-0.5 rounded-full">Đã thuộc</span>' : ''}
+                                            ${isReview ? '<span class="text-[10px] font-black bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">Cần ôn</span>' : ''}
+                                        </div>
+                                        <p class="text-sm font-bold text-gray-600">${w.vietnamese}</p>
+                                    </div>
+                                </div>
+                                <button onclick="toggleBookmark('${w.id}', () => renderUnitDetail(document.getElementById('app-container'), ${unitId}))"
+                                        class="w-9 h-9 rounded-xl flex items-center justify-center ${isBookmarked ? 'text-yellow-400 bg-yellow-50' : 'text-gray-300 hover:text-yellow-400'}">
+                                    <i class="fa-solid fa-star"></i>
+                                </button>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function toggleBookmark(wordId, callback = null) {
+        const idx = appState.bookmarkedIds.indexOf(wordId);
+        if (idx === -1) {
+            appState.bookmarkedIds.push(wordId);
+            showToast("Đã lưu vào mục yêu thích ⭐", "info");
+        } else {
+            appState.bookmarkedIds.splice(idx, 1);
+            showToast("Đã bỏ đánh dấu yêu thích", "info");
+        }
+        saveState();
+        if (callback) callback();
+    }
+
+    // =========================================================================
+    // 8. MODE A: FLASHCARD LEARNING SYSTEM
+    // =========================================================================
+    let fcState = {
+        words: [],
+        index: 0,
+        flipped: false,
+        unitId: null
+    };
+
+    function renderFlashcards(container, unitId = null, filter = 'all') {
+        let pool = unitId ? VOCABULARY.filter(w => w.unit === unitId) : [...VOCABULARY];
+        if (filter === 'review') {
+            pool = VOCABULARY.filter(w => appState.reviewIds.includes(w.id));
+        } else if (filter === 'bookmarked') {
+            pool = VOCABULARY.filter(w => appState.bookmarkedIds.includes(w.id));
+        }
+
+        if (pool.length === 0) {
+            container.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 border-2 border-gray-200 text-center max-w-lg mx-auto">
+                    ${getOwlSVG()}
+                    <h3 class="text-xl font-black text-gray-800 mt-4">Không có từ nào trong danh sách này!</h3>
+                    <p class="text-sm text-gray-500 mt-1 mb-6">Bạn đã hoàn thành hết hoặc chưa đánh dấu từ nào ở mục này.</p>
+                    <button onclick="navigateTo('home')" class="btn-duo btn-green px-6 py-3">Quay lại Trang chủ</button>
+                </div>
+            `;
+            return;
+        }
+
+        fcState = {
+            words: pool,
+            index: 0,
+            flipped: false,
+            unitId: unitId
+        };
+
+        window.addEventListener('keydown', handleFlashcardKeydown);
+        drawFlashcardUI(container);
+    }
+
+    function drawFlashcardUI(container) {
+        const w = fcState.words[fcState.index];
+        const total = fcState.words.length;
+        const progressPct = Math.round(((fcState.index + 1) / total) * 100);
+        const isBookmarked = appState.bookmarkedIds.includes(w.id);
+        const isMastered = appState.masteredIds.includes(w.id);
+
+        recordStudyActivity(w.id);
+
+        container.innerHTML = `
+            <div class="max-w-2xl mx-auto space-y-5 animate-pop">
+                <!-- Top Bar -->
+                <div class="flex items-center gap-3">
+                    <button onclick="${fcState.unitId ? `navigateTo('unit-detail', { unitId: ${fcState.unitId} })` : `navigateTo('home')`}"
+                            class="w-10 h-10 rounded-xl bg-white border-2 border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-100">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                    <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#58CC02] transition-all duration-300" style="width: ${progressPct}%"></div>
+                    </div>
+                    <span class="font-black text-sm text-gray-600 whitespace-nowrap">${fcState.index + 1}/${total} words</span>
+                </div>
+
+                <!-- Unit Tag -->
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-xs font-black uppercase tracking-wider text-[#1CB0F6] bg-blue-50 px-3 py-1 rounded-full">
+                        Unit ${w.unit}: ${UNITS_META[w.unit - 1].title}
+                    </span>
+                    <div class="flex items-center gap-2">
+                        ${isMastered ? '<span class="text-xs font-black text-[#46A302] bg-green-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i>Đã thuộc</span>' : ''}
+                        <button onclick="toggleBookmark('${w.id}', () => drawFlashcardUI(document.getElementById('app-container')))"
+                                class="w-9 h-9 rounded-xl bg-white border-2 border-gray-200 flex items-center justify-center ${isBookmarked ? 'text-yellow-400 border-yellow-300' : 'text-gray-400'}"
+                                title="Đánh dấu yêu thích">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D FLIP CARD -->
+                <div class="perspective-1000 h-[370px] sm:h-[400px] w-full cursor-pointer" onclick="flipFlashcard()">
+                    <div id="fc-inner" class="flip-card-inner ${fcState.flipped ? 'is-flipped' : ''}">
+                        <!-- FRONT -->
+                        <div class="flip-card-front p-6 sm:p-8 flex flex-col items-center justify-between text-center">
+                            <div class="w-full flex justify-between items-center">
+                                <span class="text-xs font-extrabold uppercase px-3 py-1 rounded-xl bg-gray-100 text-gray-600">${w.partOfSpeech}</span>
+                                <span class="text-xs font-bold text-gray-400"><i class="fa-solid fa-rotate mr-1"></i>Chạm hoặc nhấn Space để lật</span>
+                            </div>
+
+                            <div class="my-auto space-y-3">
+                                <h2 class="text-3xl sm:text-4xl font-black text-gray-800 leading-tight">${w.word}</h2>
+                                <p class="text-base sm:text-lg font-bold text-gray-500 font-mono">
+                                    ${w.phonetic ? w.phonetic : '<span class="italic text-gray-400 text-sm">Chưa có phiên âm</span>'}
+                                </p>
+                                <button onclick="event.stopPropagation(); speakText('${w.word.replace(/'/g, "\\'")}')"
+                                        class="mt-2 inline-flex items-center gap-2 bg-[#1CB0F6] hover:bg-[#20BCFF] text-white font-extrabold px-5 py-2.5 rounded-2xl shadow-[0_4px_0_#1899D6] active:translate-y-1 transition">
+                                    <i class="fa-solid fa-volume-high text-lg"></i>
+                                    <span>Nghe phát âm (P)</span>
+                                </button>
+                            </div>
+
+                            <div class="text-xs font-bold text-gray-400">Mặt trước • Từ vựng & Phiên âm</div>
+                        </div>
+
+                        <!-- BACK -->
+                        <div class="flip-card-back p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-white to-green-50/40">
+                            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                                <div>
+                                    <span class="text-xs font-black text-gray-400 uppercase">${w.word}</span>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-[#58CC02]">${w.vietnamese}</h3>
+                                </div>
+                                <button onclick="event.stopPropagation(); speakText('${w.word.replace(/'/g, "\\'")}')"
+                                        class="w-11 h-11 rounded-2xl bg-blue-100 text-[#1CB0F6] flex items-center justify-center text-lg hover:bg-[#1CB0F6] hover:text-white transition">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+
+                            <div class="space-y-3 my-auto py-2">
+                                <div class="bg-white p-3.5 rounded-2xl border border-gray-200">
+                                    <div class="text-[11px] font-black uppercase text-gray-400 mb-0.5">English Definition</div>
+                                    <p class="text-sm sm:text-base font-bold text-gray-700">${w.definition}</p>
+                                </div>
+
+                                <div class="bg-blue-50/80 p-3.5 rounded-2xl border border-blue-100">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[11px] font-black uppercase text-[#1CB0F6]">Example Sentence</span>
+                                        <button onclick="event.stopPropagation(); speakText('${w.example.replace(/'/g, "\\'")}')"
+                                                class="text-xs font-extrabold text-[#1CB0F6] hover:underline flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-low"></i> Nghe câu ví dụ
+                                        </button>
+                                    </div>
+                                    <p class="text-sm font-extrabold text-gray-800 italic">"${w.example}"</p>
+                                    <p class="text-xs font-semibold text-gray-600 mt-1">→ ${w.exampleTranslation}</p>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-xs font-bold text-gray-400">Mặt sau • Nghĩa & Ví dụ thực tế</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRIMARY ACTION BUTTONS -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="flipFlashcard()" class="btn-duo btn-blue py-3.5 px-4 text-sm">
+                        <i class="fa-solid fa-rotate mr-1.5"></i> Show Answer
+                    </button>
+                    <button onclick="markNeedPractice()" class="btn-duo btn-yellow py-3.5 px-4 text-sm">
+                        <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Need More Practice
+                    </button>
+                    <button onclick="markIKnowThis()" class="btn-duo btn-green py-3.5 px-4 text-sm">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> I Know This Word
+                    </button>
+                </div>
+
+                <!-- Prev / Next Navigation -->
+                <div class="flex items-center justify-between pt-1">
+                    <button onclick="prevFlashcard()" ${fcState.index === 0 ? 'disabled' : ''} class="btn-duo btn-white px-4 py-2 text-xs">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Trước (←)
+                    </button>
+                    <span class="text-xs font-bold text-gray-400 hidden sm:inline">Phím tắt: Space (Lật) • Enter (Đã thuộc) • ←/→ (Chuyển) • P (Đọc)</span>
+                    <button onclick="nextFlashcard()" class="btn-duo btn-white px-4 py-2 text-xs">
+                        Tiếp theo (→) <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    function flipFlashcard() {
+        fcState.flipped = !fcState.flipped;
+        const inner = document.getElementById('fc-inner');
+        if (inner) {
+            inner.classList.toggle('is-flipped', fcState.flipped);
+        }
+    }
+
+    function markIKnowThis() {
+        const w = fcState.words[fcState.index];
+        if (!appState.masteredIds.includes(w.id)) {
+            appState.masteredIds.push(w.id);
+            addXP(10, "Đã thuộc từ mới");
+        }
+        // Remove from reviewIds if present
+        appState.reviewIds = appState.reviewIds.filter(id => id !== w.id);
+        saveState();
+        nextFlashcard();
+    }
+
+    function markNeedPractice() {
+        const w = fcState.words[fcState.index];
+        if (!appState.reviewIds.includes(w.id)) {
+            appState.reviewIds.push(w.id);
+        }
+        // Remove from masteredIds if user wants more practice
+        appState.masteredIds = appState.masteredIds.filter(id => id !== w.id);
+        saveState();
+        showToast("Đã thêm vào danh sách ôn tập", "info");
+        nextFlashcard();
+    }
+
+    function prevFlashcard() {
+        if (fcState.index > 0) {
+            fcState.index--;
+            fcState.flipped = false;
+            drawFlashcardUI(document.getElementById('app-container'));
+        }
+    }
+
+    function nextFlashcard() {
+        if (fcState.index < fcState.words.length - 1) {
+            fcState.index++;
+            fcState.flipped = false;
+            drawFlashcardUI(document.getElementById('app-container'));
+        } else {
+            finishLessonSession(fcState.unitId, "Hoàn thành phiên Flashcards!");
+        }
+    }
+
+    function handleFlashcardKeydown(e) {
+        if (currentView !== 'flashcards') return;
+        if (e.code === 'Space') {
+            e.preventDefault();
+            flipFlashcard();
+        } else if (e.code === 'ArrowRight') {
+            e.preventDefault();
+            nextFlashcard();
+        } else if (e.code === 'ArrowLeft') {
+            e.preventDefault();
+            prevFlashcard();
+        } else if (e.code === 'Enter') {
+            e.preventDefault();
+            markIKnowThis();
+        } else if (e.key.toLowerCase() === 'p') {
+            e.preventDefault();
+            const w = fcState.words[fcState.index];
+            if (w) speakText(w.word);
+        }
+    }
+
+    // =========================================================================
+    // 9. PRACTICE HUB (ALL 6 MODES + UNIT/ALL SELECTOR)
+    // =========================================================================
+    function renderPracticeHub(container) {
+        const mistakeCount = appState.mistakeIds.length;
+        const reviewCount = appState.reviewIds.length;
+
+        container.innerHTML = `
+            <div class="space-y-6 animate-pop">
+                <div class="bg-white rounded-3xl p-6 border-2 border-gray-200">
+                    <h2 class="text-2xl font-black text-gray-800">Trung Tâm Luyện Tập</h2>
+                    <p class="text-sm text-gray-500 mt-1">Chọn phạm vi từ vựng và chế độ trò chơi để kiếm thêm XP!</p>
+
+                    <!-- Unit Scope Selector -->
+                    <div class="mt-4 p-4 bg-gray-50 rounded-2xl border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <label for="hub-unit-select" class="font-extrabold text-sm text-gray-700">
+                            <i class="fa-solid fa-filter text-[#58CC02] mr-1.5"></i> Phạm vi bài luyện tập:
+                        </label>
+                        <select id="hub-unit-select" class="bg-white border-2 border-gray-200 rounded-xl px-3 py-2 font-bold text-sm text-gray-800">
+                            <option value="all">Toàn bộ 16 Units (${VOCABULARY.length} từ)</option>
+                            ${UNITS_META.map(u => `<option value="${u.id}">Unit ${u.id}: ${u.title} (${u.viTitle})</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <!-- 6 Modes Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                        <!-- Mode A -->
+                        <div onclick="launchFromHub('flashcards')" class="bg-white hover:bg-green-50/40 rounded-2xl p-5 border-2 border-gray-200 hover:border-[#58CC02] shadow-[0_4px_0_#E5E5E5] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-2xl bg-green-100 text-[#58CC02] flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-clone"></i>
+                            </div>
+                            <h3 class="font-black text-gray-800 text-base">Mode A – Flashcards</h3>
+                            <p class="text-xs text-gray-500 mt-1">Lật thẻ ghi nhớ từ vựng, phiên âm IPA, định nghĩa và câu ví dụ.</p>
+                        </div>
+
+                        <!-- Mode B -->
+                        <div onclick="launchFromHub('mc')" class="bg-white hover:bg-blue-50/40 rounded-2xl p-5 border-2 border-gray-200 hover:border-[#1CB0F6] shadow-[0_4px_0_#E5E5E5] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#1CB0F6] flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <h3 class="font-black text-gray-800 text-base">Mode B – Multiple Choice</h3>
+                            <p class="text-xs text-gray-500 mt-1">Hiển thị từ tiếng Anh và chọn 1 trong 4 đáp án nghĩa tiếng Việt.</p>
+                        </div>
+
+                        <!-- Mode C -->
+                        <div onclick="launchFromHub('guess')" class="bg-white hover:bg-yellow-50/40 rounded-2xl p-5 border-2 border-gray-200 hover:border-yellow-400 shadow-[0_4px_0_#E5E5E5] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <h3 class="font-black text-gray-800 text-base">Mode C – Guess the Word</h3>
+                            <p class="text-xs text-gray-500 mt-1">Đọc định nghĩa tiếng Anh chuẩn và chọn từ vựng tương ứng.</p>
+                        </div>
+
+                        <!-- Mode D -->
+                        <div onclick="launchFromHub('matching')" class="bg-white hover:bg-purple-50/40 rounded-2xl p-5 border-2 border-gray-200 hover:border-purple-400 shadow-[0_4px_0_#E5E5E5] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-puzzle-piece"></i>
+                            </div>
+                            <h3 class="font-black text-gray-800 text-base">Mode D – Matching Game</h3>
+                            <p class="text-xs text-gray-500 mt-1">Nối nhanh từ tiếng Anh với nghĩa tiếng Việt. Có tùy chọn đếm ngược.</p>
+                        </div>
+
+                        <!-- Mode E -->
+                        <div onclick="launchFromHub('spelling')" class="bg-white hover:bg-orange-50/40 rounded-2xl p-5 border-2 border-gray-200 hover:border-orange-400 shadow-[0_4px_0_#E5E5E5] cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-keyboard"></i>
+                            </div>
+                            <h3 class="font-black text-gray-800 text-base">Mode E – Spelling Challenge</h3>
+                            <p class="text-xs text-gray-500 mt-1">Nhìn nghĩa tiếng Việt và nhập chính xác từ/cụm từ tiếng Anh.</p>
+                        </div>
+
+                        <!-- Mode F -->
+                        <div onclick="navigateTo('quiz', { mode: 'mistakes' })" class="bg-white hover:bg-red-50/40 rounded-2xl p-5 border-2 border-gray-200 hover:border-[#FF4B4B] shadow-[0_4px_0_#E5E5E5] cursor-pointer transition relative">
+                            ${(mistakeCount + reviewCount) > 0 ? `<span class="absolute top-4 right-4 bg-[#FF4B4B] text-white text-xs font-black px-2.5 py-0.5 rounded-full">${new Set([...appState.mistakeIds, ...appState.reviewIds]).size} từ</span>` : ''}
+                            <div class="w-12 h-12 rounded-2xl bg-red-100 text-[#FF4B4B] flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-heart-crack"></i>
+                            </div>
+                            <h3 class="font-black text-gray-800 text-base">Mode F – Review Mistakes</h3>
+                            <p class="text-xs text-gray-500 mt-1">Tổng hợp các từ từng trả lời sai hoặc đánh dấu cần ôn tập để luyện lại.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function launchFromHub(type) {
+        const val = document.getElementById('hub-unit-select').value;
+        const unitId = val === 'all' ? null : parseInt(val, 10);
+
+        if (type === 'flashcards') navigateTo('flashcards', { unitId });
+        else if (type === 'mc') navigateTo('quiz', { mode: 'mc', unitId });
+        else if (type === 'guess') navigateTo('quiz', { mode: 'guess', unitId });
+        else if (type === 'matching') navigateTo('matching', { unitId, timed: false });
+        else if (type === 'spelling') navigateTo('spelling', { unitId });
+    }
+
+    function startHeartRecovery() {
+        navigateTo('quiz', { mode: 'heart-recovery' });
+    }
+
+    // =========================================================================
+    // 10. MODES B, C, F & HEART RECOVERY (MULTIPLE CHOICE ENGINE)
+    // =========================================================================
+    let quizState = null;
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function renderQuiz(container, mode = 'mc', unitId = null) {
+        if (appState.hearts <= 0 && mode !== 'heart-recovery') {
+            openHeartModal();
+            navigateTo('home');
+            return;
+        }
+
+        let pool = [];
+        if (mode === 'mistakes') {
+            const combinedIds = Array.from(new Set([...appState.mistakeIds, ...appState.reviewIds]));
+            pool = VOCABULARY.filter(w => combinedIds.includes(w.id));
+            if (pool.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 border-2 border-gray-200 text-center max-w-lg mx-auto animate-pop">
+                        ${getOwlSVG()}
+                        <h3 class="text-xl font-black text-gray-800 mt-4">Tuyệt vời! Không có lỗi sai nào cần ôn</h3>
+                        <p class="text-sm text-gray-500 mt-1 mb-6">Bạn chưa có từ nào bị trả lời sai hoặc đánh dấu cần ôn tập.</p>
+                        <button onclick="navigateTo('practice-hub')" class="btn-duo btn-green px-6 py-3">Quay lại Trung tâm luyện tập</button>
+                    </div>
+                `;
+                return;
+            }
+        } else if (mode === 'heart-recovery') {
+            pool = VOCABULARY.filter(w => appState.learnedIds.includes(w.id));
+            if (pool.length < 5) pool = [...VOCABULARY];
+            pool = shuffleArray(pool).slice(0, 5);
+        } else if (unitId) {
+            pool = VOCABULARY.filter(w => w.unit === unitId);
+        } else {
+            // Prioritize non-mastered words when practicing all units
+            const nonMastered = VOCABULARY.filter(w => !appState.masteredIds.includes(w.id));
+            pool = nonMastered.length >= 10 ? shuffleArray(nonMastered).slice(0, 10) : shuffleArray(VOCABULARY).slice(0, 10);
+        }
+
+        quizState = {
+            mode,
+            unitId,
+            questions: shuffleArray(pool),
+            index: 0,
+            score: 0,
+            answered: false,
+            selectedOptionId: null
+        };
+
+        drawQuizQuestion(container);
+    }
+
+    function drawQuizQuestion(container) {
+        const q = quizState.questions[quizState.index];
+        const total = quizState.questions.length;
+        const pct = Math.round((quizState.index / total) * 100);
+
+        // Generate 3 distinct distractors
+        const distractors = shuffleArray(VOCABULARY.filter(w => w.id !== q.id && w.vietnamese !== q.vietnamese)).slice(0, 3);
+        const options = shuffleArray([q, ...distractors]);
+
+        const isGuessMode = quizState.mode === 'guess';
+        const modeTitle = quizState.mode === 'mc' ? 'Multiple Choice'
+                        : quizState.mode === 'guess' ? 'Guess the Word'
+                        : quizState.mode === 'mistakes' ? 'Review Mistakes'
+                        : 'Phục hồi Trái Tim';
+
+        container.innerHTML = `
+            <div class="max-w-2xl mx-auto space-y-5 animate-pop">
+                <!-- Header Progress -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('practice-hub')" class="w-10 h-10 rounded-xl bg-white border-2 border-gray-200 flex items-center justify-center text-gray-500">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                    <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#58CC02] transition-all duration-300" style="width: ${pct}%"></div>
+                    </div>
+                    <span class="font-black text-sm text-gray-600">${quizState.index + 1}/${total}</span>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gray-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black uppercase text-[#1CB0F6] bg-blue-50 px-3 py-1 rounded-full">${modeTitle} • Unit ${q.unit}</span>
+                        ${!isGuessMode ? `
+                            <button onclick="speakText('${q.word.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-blue-50 text-[#1CB0F6] hover:bg-[#1CB0F6] hover:text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${isGuessMode ? `
+                        <p class="text-xs font-bold text-gray-400 uppercase mb-1">Chọn từ vựng phù hợp với định nghĩa sau:</p>
+                        <h3 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">"${q.definition}"</h3>
+                        <span class="inline-block mt-2 text-xs font-bold bg-gray-100 text-gray-600 px-2.5 py-1 rounded-lg">${q.partOfSpeech}</span>
+                    ` : `
+                        <p class="text-xs font-bold text-gray-400 uppercase mb-1">Chọn nghĩa tiếng Việt đúng cho từ:</p>
+                        <h3 class="text-2xl sm:text-3xl font-black text-gray-800">${q.word}</h3>
+                        <p class="text-sm font-semibold text-gray-400 mt-1">${q.phonetic || ''} • ${q.partOfSpeech}</p>
+                    `}
+
+                    <!-- Options -->
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3 mt-6">
+                        ${options.map((opt, idx) => `
+                            <button onclick="submitQuizAnswer('${opt.id}', '${q.id}', this)"
+                                    data-opt-id="${opt.id}"
+                                    class="quiz-opt-btn btn-duo btn-white p-4 text-left flex items-center gap-3 normal-case">
+                                <span class="w-8 h-8 rounded-xl bg-gray-100 text-gray-600 font-black text-sm flex items-center justify-center shrink-0">${idx + 1}</span>
+                                <span class="font-extrabold text-base text-gray-800">${isGuessMode ? opt.word : opt.vietnamese}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Feedback Footer -->
+                <div id="quiz-feedback" class="hidden rounded-3xl p-5 border-2 animate-pop"></div>
+            </div>
+        `;
+
+        if (!isGuessMode) {
+            speakText(q.word);
+        }
+    }
+
+    function submitQuizAnswer(selectedId, correctId, btnEl) {
+        if (quizState.answered) return;
+        quizState.answered = true;
+
+        const q = quizState.questions[quizState.index];
+        const isCorrect = selectedId === correctId;
+        recordStudyActivity(q.id);
+
+        const allBtns = document.querySelectorAll('.quiz-opt-btn');
+        allBtns.forEach(b => {
+            b.disabled = true;
+            const oid = b.getAttribute('data-opt-id');
+            if (oid === correctId) {
+                b.className = "quiz-opt-btn btn-duo btn-green p-4 text-left flex items-center gap-3 normal-case";
+            } else if (oid === selectedId && !isCorrect) {
+                b.className = "quiz-opt-btn btn-duo btn-red p-4 text-left flex items-center gap-3 normal-case animate-shake";
+            }
+        });
+
+        const feedbackEl = document.getElementById('quiz-feedback');
+        feedbackEl.classList.remove('hidden');
+
+        if (isCorrect) {
+            quizState.score++;
+            appState.correctAnswers++;
+            addXP(10);
+            if (!appState.masteredIds.includes(q.id)) {
+                appState.masteredIds.push(q.id);
+            }
+            appState.mistakeIds = appState.mistakeIds.filter(id => id !== q.id);
+            appState.reviewIds = appState.reviewIds.filter(id => id !== q.id);
+            saveState();
+
+            feedbackEl.className = "rounded-3xl p-5 border-2 border-green-300 bg-green-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pop";
+            feedbackEl.innerHTML = `
+                <div>
+                    <div class="font-black text-[#46A302] text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> Chính xác! (+10 XP)
+                    </div>
+                    <p class="text-sm font-bold text-gray-700 mt-0.5">${q.word} = ${q.vietnamese}</p>
+                </div>
+                <button onclick="nextQuizQuestion()" class="btn-duo btn-green px-6 py-3 text-sm shrink-0">Tiếp tục</button>
+            `;
+        } else {
+            appState.wrongAnswers++;
+            if (!appState.mistakeIds.includes(q.id)) {
+                appState.mistakeIds.push(q.id);
+            }
+            if (quizState.mode !== 'heart-recovery') {
+                loseHeart();
+            }
+            saveState();
+
+            feedbackEl.className = "rounded-3xl p-5 border-2 border-red-300 bg-red-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pop";
+            feedbackEl.innerHTML = `
+                <div>
+                    <div class="font-black text-[#EA2B2B] text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-circle-xmark"></i> Chưa chính xác!
+                    </div>
+                    <p class="text-sm font-bold text-gray-700 mt-0.5">Đáp án đúng: <b>${q.word}</b> – ${q.vietnamese}</p>
+                </div>
+                <button onclick="nextQuizQuestion()" class="btn-duo btn-red px-6 py-3 text-sm shrink-0">Đã hiểu</button>
+            `;
+        }
+    }
+
+    function nextQuizQuestion() {
+        if (appState.hearts <= 0 && quizState.mode !== 'heart-recovery') {
+            openHeartModal();
+            navigateTo('home');
+            return;
+        }
+
+        if (quizState.index < quizState.questions.length - 1) {
+            quizState.index++;
+            quizState.answered = false;
+            drawQuizQuestion(document.getElementById('app-container'));
+        } else {
+            if (quizState.mode === 'heart-recovery') {
+                appState.hearts = appState.maxHearts;
+                saveState();
+                showToast("Đã phục hồi đầy 5 trái tim! ❤️", "success");
+            }
+            finishLessonSession(quizState.unitId, `Hoàn thành bài luyện tập (${quizState.score}/${quizState.questions.length} câu đúng)!`);
+        }
+    }
+
+    // =========================================================================
+    // 11. MODE D: MATCHING GAME (WITH OPTIONAL TIMER & LOCKED PAIRS)
+    // =========================================================================
+    let matchState = null;
+    let matchTimerInterval = null;
+
+    function renderMatchingGame(container, unitId = null, timed = false) {
+        if (matchTimerInterval) clearInterval(matchTimerInterval);
+
+        const source = unitId ? VOCABULARY.filter(w => w.unit === unitId) : VOCABULARY;
+        const selectedWords = shuffleArray(source).slice(0, 6);
+
+        const leftCards = shuffleArray(selectedWords.map(w => ({ id: w.id, text: w.word, side: 'en' })));
+        const rightCards = shuffleArray(selectedWords.map(w => ({ id: w.id, text: w.vietnamese, side: 'vi' })));
+
+        matchState = {
+            unitId,
+            timed,
+            timeLeft: 60,
+            score: 0,
+            matchedIds: [],
+            selectedEn: null,
+            selectedVi: null,
+            leftCards,
+            rightCards
+        };
+
+        drawMatchingUI(container);
+
+        if (timed) {
+            matchTimerInterval = setInterval(() => {
+                if (currentView !== 'matching') {
+                    clearInterval(matchTimerInterval);
+                    return;
+                }
+                matchState.timeLeft--;
+                const timerEl = document.getElementById('match-timer');
+                if (timerEl) timerEl.textContent = `${matchState.timeLeft}s`;
+                if (matchState.timeLeft <= 0) {
+                    clearInterval(matchTimerInterval);
+                    finishLessonSession(unitId, `Hết giờ! Bạn đã ghép được ${matchState.matchedIds.length}/6 cặp từ.`);
+                }
+            }, 1000);
+        }
+    }
+
+    function drawMatchingUI(container) {
+        container.innerHTML = `
+            <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+                <!-- Top Controls -->
+                <div class="bg-white rounded-3xl p-4 border-2 border-gray-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="clearInterval(matchTimerInterval); navigateTo('practice-hub')" class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <div>
+                            <h2 class="font-black text-gray-800 text-lg">Matching Game</h2>
+                            <p class="text-xs font-bold text-gray-400">Chạm vào 1 từ tiếng Anh và nghĩa tiếng Việt tương ứng</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="renderMatchingGame(document.getElementById('app-container'), ${matchState.unitId}, ${!matchState.timed})"
+                                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${matchState.timed ? 'bg-orange-100 border-orange-300 text-orange-700' : 'bg-gray-100 border-gray-200 text-gray-600'}">
+                            <i class="fa-solid fa-stopwatch mr-1"></i> ${matchState.timed ? 'Đang đếm giờ: ON' : 'Giới hạn thời gian: OFF'}
+                        </button>
+                        ${matchState.timed ? `<span id="match-timer" class="font-black text-orange-600 bg-orange-50 px-3 py-1.5 rounded-xl border border-orange-200 text-sm">${matchState.timeLeft}s</span>` : ''}
+                        <span class="font-black text-[#58CC02] bg-green-50 px-3 py-1.5 rounded-xl border border-green-200 text-sm">${matchState.matchedIds.length}/6 cặp</span>
+                    </div>
+                </div>
+
+                <!-- 2-Column Matching Grid -->
+                <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                    <!-- English Column -->
+                    <div class="space-y-3">
+                        ${matchState.leftCards.map(c => {
+                            const isMatched = matchState.matchedIds.includes(c.id);
+                            const isSelected = matchState.selectedEn === c.id;
+                            let cls = "btn-duo btn-white w-full p-4 text-sm sm:text-base font-extrabold min-h-[68px] flex items-center justify-center text-center normal-case";
+                            if (isMatched) cls = "w-full p-4 rounded-2xl border-2 border-green-300 bg-green-100 text-[#46A302] font-extrabold text-sm sm:text-base min-h-[68px] flex items-center justify-center text-center opacity-60 cursor-not-allowed";
+                            else if (isSelected) cls = "btn-duo btn-blue w-full p-4 text-sm sm:text-base font-extrabold min-h-[68px] flex items-center justify-center text-center normal-case";
+
+                            return `<button id="match-en-${c.id}" ${isMatched ? 'disabled' : ''} onclick="selectMatchCard('en', '${c.id}')" class="${cls}">${c.text}</button>`;
+                        }).join('')}
+                    </div>
+
+                    <!-- Vietnamese Column -->
+                    <div class="space-y-3">
+                        ${matchState.rightCards.map(c => {
+                            const isMatched = matchState.matchedIds.includes(c.id);
+                            const isSelected = matchState.selectedVi === c.id;
+                            let cls = "btn-duo btn-white w-full p-4 text-sm sm:text-base font-extrabold min-h-[68px] flex items-center justify-center text-center normal-case";
+                            if (isMatched) cls = "w-full p-4 rounded-2xl border-2 border-green-300 bg-green-100 text-[#46A302] font-extrabold text-sm sm:text-base min-h-[68px] flex items-center justify-center text-center opacity-60 cursor-not-allowed";
+                            else if (isSelected) cls = "btn-duo btn-blue w-full p-4 text-sm sm:text-base font-extrabold min-h-[68px] flex items-center justify-center text-center normal-case";
+
+                            return `<button id="match-vi-${c.id}" ${isMatched ? 'disabled' : ''} onclick="selectMatchCard('vi', '${c.id}')" class="${cls}">${c.text}</button>`;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function selectMatchCard(side, id) {
+        if (matchState.matchedIds.includes(id)) return;
+
+        if (side === 'en') {
+            matchState.selectedEn = (matchState.selectedEn === id) ? null : id;
+            const w = VOCABULARY.find(item => item.id === id);
+            if (w && matchState.selectedEn) speakText(w.word);
+        } else {
+            matchState.selectedVi = (matchState.selectedVi === id) ? null : id;
+        }
+
+        if (matchState.selectedEn && matchState.selectedVi) {
+            if (matchState.selectedEn === matchState.selectedVi) {
+                // Correct match!
+                matchState.matchedIds.push(id);
+                matchState.selectedEn = null;
+                matchState.selectedVi = null;
+                recordStudyActivity(id);
+                addXP(10, "Ghép đúng");
+                drawMatchingUI(document.getElementById('app-container'));
+
+                if (matchState.matchedIds.length === 6) {
+                    if (matchTimerInterval) clearInterval(matchTimerInterval);
+                    setTimeout(() => {
+                        finishLessonSession(matchState.unitId, "Xuất sắc! Bạn đã nối đúng toàn bộ 6 cặp từ!");
+                    }, 400);
+                }
+            } else {
+                // Wrong match feedback
+                const enBtn = document.getElementById(`match-en-${matchState.selectedEn}`);
+                const viBtn = document.getElementById(`match-vi-${matchState.selectedVi}`);
+                if (enBtn) enBtn.classList.add('btn-red', 'animate-shake');
+                if (viBtn) viBtn.classList.add('btn-red', 'animate-shake');
+                loseHeart();
+
+                setTimeout(() => {
+                    matchState.selectedEn = null;
+                    matchState.selectedVi = null;
+                    if (appState.hearts <= 0) {
+                        if (matchTimerInterval) clearInterval(matchTimerInterval);
+                        openHeartModal();
+                        navigateTo('home');
+                    } else {
+                        drawMatchingUI(document.getElementById('app-container'));
+                    }
+                }, 450);
+            }
+        } else {
+            drawMatchingUI(document.getElementById('app-container'));
+        }
+    }
+
+    // =========================================================================
+    // 12. MODE E: SPELLING CHALLENGE
+    // =========================================================================
+    let spellState = null;
+
+    function renderSpellingChallenge(container, unitId = null) {
+        if (appState.hearts <= 0) {
+            openHeartModal();
+            navigateTo('home');
+            return;
+        }
+
+        const source = unitId ? VOCABULARY.filter(w => w.unit === unitId) : shuffleArray(VOCABULARY).slice(0, 10);
+        spellState = {
+            unitId,
+            words: shuffleArray(source),
+            index: 0,
+            score: 0,
+            checked: false
+        };
+
+        drawSpellingUI(container);
+    }
+
+    function drawSpellingUI(container) {
+        const w = spellState.words[spellState.index];
+        const total = spellState.words.length;
+        const pct = Math.round((spellState.index / total) * 100);
+
+        container.innerHTML = `
+            <div class="max-w-xl mx-auto space-y-5 animate-pop">
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('practice-hub')" class="w-10 h-10 rounded-xl bg-white border-2 border-gray-200 flex items-center justify-center text-gray-500">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#58CC02] transition-all" style="width: ${pct}%"></div>
+                    </div>
+                    <span class="font-black text-sm text-gray-600">${spellState.index + 1}/${total}</span>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gray-200 shadow-sm text-center">
+                    <span class="text-xs font-black uppercase text-orange-500 bg-orange-50 px-3 py-1 rounded-full">Spelling Challenge • Unit ${w.unit}</span>
+                    <p class="text-xs font-bold text-gray-400 uppercase mt-4">Nhập từ/cụm từ tiếng Anh có nghĩa là:</p>
+                    <h2 class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${w.vietnamese}</h2>
+                    <p class="text-xs font-semibold text-gray-500 mt-2 italic">"${w.definition}"</p>
+
+                    <div class="mt-4 flex justify-center gap-2">
+                        <button onclick="speakText('${w.word.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-blue-50 text-[#1CB0F6] text-xs font-extrabold hover:bg-blue-100">
+                            <i class="fa-solid fa-volume-high mr-1"></i> Nghe gợi ý phát âm
+                        </button>
+                        <button onclick="showSpellingHint()" class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-extrabold hover:bg-gray-200">
+                            <i class="fa-solid fa-eye mr-1"></i> Gợi ý chữ cái đầu
+                        </button>
+                    </div>
+                    <p id="spell-hint" class="text-xs font-mono font-bold text-blue-600 mt-2 hidden"></p>
+
+                    <form onsubmit="event.preventDefault(); checkSpellingAnswer();" class="mt-6 space-y-4">
+                        <input id="spell-input" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+                               placeholder="Gõ từ tiếng Anh tại đây..."
+                               class="w-full text-center text-xl font-extrabold px-4 py-4 rounded-2xl border-2 border-gray-300 focus:border-[#1CB0F6] focus:outline-none">
+                        <button id="spell-submit-btn" type="submit" class="btn-duo btn-green w-full py-3.5 text-base">
+                            Kiểm tra đáp án
+                        </button>
+                    </form>
+                </div>
+
+                <div id="spell-feedback" class="hidden rounded-3xl p-5 border-2 animate-pop"></div>
+            </div>
+        `;
+
+        setTimeout(() => {
+            const inp = document.getElementById('spell-input');
+            if (inp) inp.focus();
+        }, 100);
+    }
+
+    function showSpellingHint() {
+        const w = spellState.words[spellState.index];
+        const hintEl = document.getElementById('spell-hint');
+        const masked = w.word.split(' ').map(part => part[0] + '_'.repeat(Math.max(0, part.length - 1))).join('  ');
+        hintEl.textContent = `Gợi ý: ${masked} (${w.word.length} ký tự)`;
+        hintEl.classList.remove('hidden');
+    }
+
+    function normalizeStr(s) {
+        return s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+    }
+
+    function checkSpellingAnswer() {
+        if (spellState.checked) {
+            nextSpellingWord();
+            return;
+        }
+
+        const inp = document.getElementById('spell-input');
+        const userVal = normalizeStr(inp.value);
+        if (!userVal) return;
+
+        spellState.checked = true;
+        inp.disabled = true;
+        document.getElementById('spell-submit-btn').classList.add('hidden');
+
+        const w = spellState.words[spellState.index];
+        // Allow matching base word before parentheses for Unit 16 abbreviations like "p.a. (per annum)"
+        const primaryTarget = normalizeStr(w.word.split('(')[0]);
+        const fullTarget = normalizeStr(w.word);
+        const isCorrect = (userVal === fullTarget || userVal === primaryTarget);
+
+        recordStudyActivity(w.id);
+        speakText(w.word);
+
+        const fb = document.getElementById('spell-feedback');
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+            spellState.score++;
+            appState.correctAnswers++;
+            addXP(10);
+            if (!appState.masteredIds.includes(w.id)) appState.masteredIds.push(w.id);
+            saveState();
+
+            fb.className = "rounded-3xl p-5 border-2 border-green-300 bg-green-50 flex items-center justify-between gap-4 animate-pop";
+            fb.innerHTML = `
+                <div>
+                    <div class="font-black text-[#46A302] text-lg"><i class="fa-solid fa-circle-check mr-1"></i> Chính xác! (+10 XP)</div>
+                    <p class="text-sm font-bold text-gray-700">${w.word} ${w.phonetic}</p>
+                </div>
+                <button onclick="nextSpellingWord()" class="btn-duo btn-green px-6 py-3 text-sm">Tiếp tục</button>
+            `;
+        } else {
+            appState.wrongAnswers++;
+            if (!appState.mistakeIds.includes(w.id)) appState.mistakeIds.push(w.id);
+            loseHeart();
+            saveState();
+
+            fb.className = "rounded-3xl p-5 border-2 border-red-300 bg-red-50 flex items-center justify-between gap-4 animate-pop";
+            fb.innerHTML = `
+                <div>
+                    <div class="font-black text-[#EA2B2B] text-lg"><i class="fa-solid fa-circle-xmark mr-1"></i> Sai chính tả!</div>
+                    <p class="text-sm font-bold text-gray-700">Đáp án chuẩn: <b class="text-gray-900">${w.word}</b></p>
+                </div>
+                <button onclick="nextSpellingWord()" class="btn-duo btn-red px-6 py-3 text-sm">Tiếp theo</button>
+            `;
+        }
+    }
+
+    function nextSpellingWord() {
+        if (appState.hearts <= 0) {
+            openHeartModal();
+            navigateTo('home');
+            return;
+        }
+        if (spellState.index < spellState.words.length - 1) {
+            spellState.index++;
+            spellState.checked = false;
+            drawSpellingUI(document.getElementById('app-container'));
+        } else {
+            finishLessonSession(spellState.unitId, `Hoàn thành thử thách chính tả (${spellState.score}/${spellState.words.length} từ)!`);
+        }
+    }
+
+    // =========================================================================
+    // 13. LESSON & UNIT COMPLETION SUMMARY SCREEN (WITH OWL & CONFETTI)
+    // =========================================================================
+    function finishLessonSession(unitId, subtitleText) {
+        addXP(20, "Hoàn thành bài học");
+
+        let unitBonusEarned = false;
+        if (unitId) {
+            const prog = getUnitProgress(unitId);
+            if (prog.percent === 100 && !appState.completedUnits.includes(unitId)) {
+                appState.completedUnits.push(unitId);
+                addXP(50, `Hoàn thành Unit ${unitId}`);
+                unitBonusEarned = true;
+            }
+        }
+        saveState();
+
+        // Trigger Confetti
+        if (typeof confetti === 'function') {
+            confetti({
+                particleCount: unitBonusEarned ? 140 : 70,
+                spread: 75,
+                origin: { y: 0.6 }
+            });
+        }
+
+        const container = document.getElementById('app-container');
+        container.innerHTML = `
+            <div class="max-w-lg mx-auto bg-white rounded-3xl p-8 border-2 border-gray-200 shadow-lg text-center space-y-5 animate-pop">
+                ${getOwlSVG()}
+                <div>
+                    <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-black px-3 py-1 rounded-full uppercase">Lesson Complete!</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-gray-800 mt-2">Tuyệt Vời Lắm!</h2>
+                    <p class="text-sm font-bold text-gray-500 mt-1">${subtitleText}</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div class="bg-yellow-50 border-2 border-yellow-200 rounded-2xl p-3">
+                        <div class="text-xs font-black text-yellow-700 uppercase">Thưởng hoàn thành</div>
+                        <div class="text-xl font-black text-yellow-600 mt-0.5">+${unitBonusEarned ? '70' : '20'} XP</div>
+                    </div>
+                    <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
+                        <div class="text-xs font-black text-orange-700 uppercase">Chuỗi Streak</div>
+                        <div class="text-xl font-black text-orange-600 mt-0.5">${appState.streak} Ngày 🔥</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-3 pt-2">
+                    ${unitId && unitId < 16 ? `
+                        <button onclick="navigateTo('unit-detail', { unitId: ${unitId + 1} })" class="btn-duo btn-green w-full py-3.5 text-sm">
+                            Chuyển sang Unit ${unitId + 1} <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    ` : ''}
+                    <button onclick="${unitId ? `navigateTo('unit-detail', { unitId: ${unitId} })` : `navigateTo('home')`}" class="btn-duo btn-blue w-full py-3.5 text-sm">
+                        Tiếp tục luyện tập
+                    </button>
+                    <button onclick="navigateTo('home')" class="btn-duo btn-white w-full py-3 text-sm">
+                        Về Trang chủ
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 14. VIEW 4: FULL VOCABULARY DICTIONARY & FILTER
+    // =========================================================================
+    let vocabFilter = { search: '', unit: 'all', status: 'all' };
+
+    function renderVocabularyBrowser(container) {
+        const filtered = VOCABULARY.filter(w => {
+            const matchSearch = w.word.toLowerCase().includes(vocabFilter.search.toLowerCase()) ||
+                                w.vietnamese.toLowerCase().includes(vocabFilter.search.toLowerCase());
+            const matchUnit = vocabFilter.unit === 'all' || w.unit === parseInt(vocabFilter.unit, 10);
+            const matchStatus = vocabFilter.status === 'all'
+                || (vocabFilter.status === 'mastered' && appState.masteredIds.includes(w.id))
+                || (vocabFilter.status === 'review' && appState.reviewIds.includes(w.id))
+                || (vocabFilter.status === 'bookmarked' && appState.bookmarkedIds.includes(w.id));
+            return matchSearch && matchUnit && matchStatus;
+        });
+
+        container.innerHTML = `
+            <div class="space-y-5 animate-pop">
+                <div class="bg-white rounded-3xl p-5 border-2 border-gray-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-2xl font-black text-gray-800">Kho Từ Vựng (Units 1–16)</h2>
+                            <p class="text-xs font-bold text-gray-400">Hiển thị ${filtered.length} / ${VOCABULARY.length} từ vựng chuẩn tài liệu gốc</p>
+                        </div>
+                        <button onclick="navigateTo('flashcards', { filter: vocabFilter.status === 'review' ? 'review' : vocabFilter.status === 'bookmarked' ? 'bookmarked' : 'all' })"
+                                class="btn-duo btn-green px-4 py-2.5 text-xs">
+                            <i class="fa-solid fa-clone mr-1"></i> Học Flashcards danh sách này
+                        </button>
+                    </div>
+
+                    <!-- Search & Filters -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400"></i>
+                            <input type="text" value="${vocabFilter.search}" oninput="vocabFilter.search = this.value; renderVocabularyBrowser(document.getElementById('app-container'))"
+                                   placeholder="Tìm từ tiếng Anh hoặc tiếng Việt..."
+                                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-gray-200 font-bold text-sm focus:border-[#58CC02] focus:outline-none">
+                        </div>
+
+                        <select onchange="vocabFilter.unit = this.value; renderVocabularyBrowser(document.getElementById('app-container'))"
+                                class="rounded-xl border-2 border-gray-200 px-3 py-2.5 font-bold text-sm bg-white">
+                            <option value="all" ${vocabFilter.unit === 'all' ? 'selected' : ''}>Tất cả 16 Units</option>
+                            ${UNITS_META.map(u => `<option value="${u.id}" ${vocabFilter.unit == u.id ? 'selected' : ''}>Unit ${u.id}: ${u.title}</option>`).join('')}
+                        </select>
+
+                        <select onchange="vocabFilter.status = this.value; renderVocabularyBrowser(document.getElementById('app-container'))"
+                                class="rounded-xl border-2 border-gray-200 px-3 py-2.5 font-bold text-sm bg-white">
+                            <option value="all" ${vocabFilter.status === 'all' ? 'selected' : ''}>Tất cả trạng thái</option>
+                            <option value="mastered" ${vocabFilter.status === 'mastered' ? 'selected' : ''}>Đã thuộc (${appState.masteredIds.length})</option>
+                            <option value="review" ${vocabFilter.status === 'review' ? 'selected' : ''}>Cần ôn tập (${appState.reviewIds.length})</option>
+                            <option value="bookmarked" ${vocabFilter.status === 'bookmarked' ? 'selected' : ''}>Yêu thích (${appState.bookmarkedIds.length})</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Vocabulary Cards List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${filtered.map(w => {
+                        const isBookmarked = appState.bookmarkedIds.includes(w.id);
+                        const isMastered = appState.masteredIds.includes(w.id);
+                        return `
+                        <div class="bg-white rounded-2xl p-4 border-2 border-gray-200 hover:border-blue-300 transition flex flex-col justify-between gap-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="text-[10px] font-black uppercase bg-gray-100 text-gray-500 px-2 py-0.5 rounded-md">U${w.unit}</span>
+                                        <h3 class="font-black text-gray-800 text-base">${w.word}</h3>
+                                        <span class="text-xs font-mono text-gray-400">${w.phonetic || ''}</span>
+                                    </div>
+                                    <p class="text-sm font-extrabold text-[#58CC02] mt-0.5">${w.vietnamese}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="speakText('${w.word.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-xl bg-blue-50 text-[#1CB0F6] hover:bg-[#1CB0F6] hover:text-white flex items-center justify-center transition">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                    <button onclick="toggleBookmark('${w.id}', () => renderVocabularyBrowser(document.getElementById('app-container')))"
+                                            class="w-9 h-9 rounded-xl bg-gray-50 flex items-center justify-center ${isBookmarked ? 'text-yellow-400' : 'text-gray-300'}">
+                                        <i class="fa-solid fa-star"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 line-clamp-2">${w.definition}</p>
+                            <div class="flex items-center justify-between pt-1 border-t border-gray-100 text-[11px] font-bold text-gray-400">
+                                <span>${w.partOfSpeech}</span>
+                                ${isMastered ? '<span class="text-[#46A302]"><i class="fa-solid fa-circle-check mr-1"></i>Đã thuộc</span>' : '<span>Chưa thuộc</span>'}
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 15. VIEW 5: STATISTICS & RESET PROGRESS
+    // =========================================================================
+    function renderStatistics(container) {
+        const totalWords = VOCABULARY.length;
+        const totalAnswers = appState.correctAnswers + appState.wrongAnswers;
+        const accuracy = totalAnswers > 0 ? Math.round((appState.correctAnswers / totalAnswers) * 100) : 0;
+
+        container.innerHTML = `
+            <div class="space-y-6 animate-pop">
+                <div class="bg-white rounded-3xl p-6 border-2 border-gray-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-black text-gray-800">Thống Kê Học Tập</h2>
+                            <p class="text-sm text-gray-500">Theo dõi chi tiết kết quả ôn luyện Tiếng Anh Văn phòng</p>
+                        </div>
+                        <button onclick="confirmResetProgress()" class="btn-duo btn-red px-4 py-2.5 text-xs">
+                            <i class="fa-solid fa-trash-can mr-1.5"></i> Reset Progress
+                        </button>
+                    </div>
+
+                    <!-- KPI Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-blue-50 border-2 border-blue-100">
+                            <div class="text-xs font-black text-blue-600 uppercase">Total Words Learned</div>
+                            <div class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${appState.learnedIds.length} <span class="text-sm text-gray-400">/ ${totalWords}</span></div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-green-50 border-2 border-green-100">
+                            <div class="text-xs font-black text-[#46A302] uppercase">Mastered Words</div>
+                            <div class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${appState.masteredIds.length}</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-orange-50 border-2 border-orange-100">
+                            <div class="text-xs font-black text-orange-600 uppercase">Words to Review</div>
+                            <div class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${appState.reviewIds.length}</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-100">
+                            <div class="text-xs font-black text-purple-600 uppercase">Accuracy Rate</div>
+                            <div class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${accuracy}%</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-yellow-50 border-2 border-yellow-100">
+                            <div class="text-xs font-black text-yellow-700 uppercase">Total XP</div>
+                            <div class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${appState.xp} XP</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-red-50 border-2 border-red-100">
+                            <div class="text-xs font-black text-red-600 uppercase">Learning Streak</div>
+                            <div class="text-2xl sm:text-3xl font-black text-gray-800 mt-1">${appState.streak} Ngày</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart per Unit -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-gray-200">
+                    <h3 class="font-black text-gray-800 text-lg mb-4">Tiến Độ Thuộc Từ Theo Từng Unit (1–16)</h3>
+                    <div class="space-y-3">
+                        ${UNITS_META.map(u => {
+                            const prog = getUnitProgress(u.id);
+                            return `
+                            <div class="flex items-center gap-3">
+                                <span class="w-14 text-xs font-black text-gray-600 shrink-0">Unit ${u.id}</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                                        <span class="truncate">${u.title} (${u.viTitle})</span>
+                                        <span class="shrink-0 ml-2">${prog.mastered}/${prog.total} (${prog.percent}%)</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-500" style="width: ${prog.percent}%; background-color: ${prog.percent === 100 ? '#58CC02' : u.color}"></div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function confirmResetProgress() {
+        openModal(`
+            <div class="text-center">
+                <div class="w-16 h-16 bg-red-100 text-[#FF4B4B] rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="text-xl font-black text-gray-800">Xóa Toàn Bộ Tiến Trình Học?</h3>
+                <p class="text-sm text-gray-500 mt-2 mb-6">Tất cả điểm XP, chuỗi Streak, từ đã thuộc và lịch sử học tập sẽ được đặt lại về 0. Hành động này không thể hoàn tác.</p>
+                <div class="flex gap-3">
+                    <button onclick="closeModal()" class="btn-duo btn-white flex-1 py-3 text-sm">Hủy bỏ</button>
+                    <button onclick="executeResetProgress()" class="btn-duo btn-red flex-1 py-3 text-sm">Xác nhận xóa</button>
+                </div>
+            </div>
+        `);
+    }
+
+    function executeResetProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = { ...DEFAULT_STATE };
+        saveState();
+        closeModal();
+        showToast("Đã đặt lại toàn bộ tiến trình học!", "info");
+        navigateTo('home');
+    }
+
+    // =========================================================================
+    // 16. INITIALIZE APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+        initSpeech();
+        updateTopBar();
+        navigateTo('home');
+    });
+    </script>
+</body>
+</html>
